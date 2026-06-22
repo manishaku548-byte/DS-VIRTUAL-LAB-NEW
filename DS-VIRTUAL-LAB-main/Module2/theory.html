@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 2 Theory - Arrays and Strings</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header>
+    <div class="menu-bar">
+      <div class="menu-icon" id="menuToggle">&#9776;</div>
+      <div class="logo">
+        <img src="../logo.jpg" alt="Virtual Labs Logo" />
+      </div>
+    </div>
+    <div class="orange-line"></div>
+    <h2 align="left" style="color:#4a90e2"><div class="section">Computer Science and Engineering</div></h2>
+  </header>
+  <main class="content">
+    <h1 align="center">Theory</h1>
+    
+    <h2>1. One-Dimensional Arrays (1D Arrays)</h2>
+    <p><b>Definition:</b> A one-dimensional array is a linear collection of elements of the same data type, stored in contiguous memory locations. Each element can be accessed using its index (position).</p>
+    <p><b>Real-life Example:</b> A row of lockers numbered 0, 1, 2, 3... Each locker (element) can be accessed by its number (index).</p>
+    <p><b>Operations:</b></p>
+    <ul>
+      <li><b>Insertion:</b> Add element at a specific position - O(n) worst case</li>
+      <li><b>Deletion:</b> Remove element from a specific position - O(n) worst case</li>
+      <li><b>Traversal:</b> Visit all elements - O(n)</li>
+      <li><b>Searching:</b> Find an element - O(n) for linear search, O(log n) for binary search (if sorted)</li>
+      <li><b>Access:</b> Get element by index - O(1)</li>
+    </ul>
+    <p><b>Time & Space Complexity:</b></p>
+    <ul>
+      <li>Access by index: O(1)</li>
+      <li>Search: O(n) linear, O(log n) binary</li>
+      <li>Insertion/Deletion: O(n) (shifting required)</li>
+      <li>Space: O(n) for n elements</li>
+    </ul>
+    <p><b>Advantages:</b> Fast random access, simple to use, memory efficient, cache-friendly.</p>
+    <p><b>Disadvantages:</b> Fixed size (static arrays), insertion/deletion is expensive, memory waste if not fully used.</p>
+    <p><b>Use Cases:</b> Storing lists of data, matrices, lookup tables, buffers, implementing other data structures.</p>
+    
+    <h2>2. Two-Dimensional Arrays (2D Arrays)</h2>
+    <p><b>Definition:</b> A two-dimensional array is an array of arrays, arranged in rows and columns. It represents a matrix or table structure.</p>
+    <p><b>Real-life Example:</b> A chessboard (8x8 grid), a classroom seating arrangement (rows × columns), a spreadsheet.</p>
+    <p><b>Operations:</b></p>
+    <ul>
+      <li><b>Access:</b> Get element at [row][column] - O(1)</li>
+      <li><b>Traversal:</b> Visit all elements - O(m×n) for m×n matrix</li>
+      <li><b>Row/Column Operations:</b> Access entire row or column - O(n) or O(m)</li>
+      <li><b>Matrix Operations:</b> Addition, multiplication, transpose</li>
+    </ul>
+    <p><b>Time & Space Complexity:</b></p>
+    <ul>
+      <li>Access: O(1)</li>
+      <li>Traversal: O(m×n)</li>
+      <li>Matrix multiplication: O(m×n×p)</li>
+      <li>Space: O(m×n)</li>
+    </ul>
+    <p><b>Advantages:</b> Natural representation of matrices, efficient for tabular data, easy to visualize.</p>
+    <p><b>Disadvantages:</b> Fixed dimensions, memory intensive for large matrices, not flexible.</p>
+    <p><b>Use Cases:</b> Matrices in mathematics, image processing (pixels), game boards, spreadsheets, adjacency matrices for graphs.</p>
+    
+    <h2>3. Array Operations</h2>
+    
+    <h3>3.1 Insertion</h3>
+    <p><b>Definition:</b> Adding an element at a specific position in the array.</p>
+    <p><b>Algorithm Steps:</b></p>
+    <ol>
+      <li>Check if array has space</li>
+      <li>Shift all elements from the insertion point to the right</li>
+      <li>Insert the new element at the desired position</li>
+      <li>Update the size counter</li>
+    </ol>
+    <p><b>Time Complexity:</b> O(n) - worst case when inserting at beginning</p>
+    
+    <h3>3.2 Deletion</h3>
+    <p><b>Definition:</b> Removing an element from a specific position.</p>
+    <p><b>Algorithm Steps:</b></p>
+    <ol>
+      <li>Find the element to delete</li>
+      <li>Shift all elements after it to the left</li>
+      <li>Update the size counter</li>
+    </ol>
+    <p><b>Time Complexity:</b> O(n) - worst case when deleting from beginning</p>
+    
+    <h3>3.3 Traversal</h3>
+    <p><b>Definition:</b> Visiting each element of the array exactly once.</p>
+    <p><b>Time Complexity:</b> O(n)</p>
+    
+    <h3>3.4 Searching</h3>
+    <p><b>Linear Search:</b> Check each element sequentially - O(n)</p>
+    <p><b>Binary Search:</b> Divide and conquer on sorted array - O(log n)</p>
+    
+    <h2>4. Strings</h2>
+    <p><b>Definition:</b> A string is a sequence of characters. In most programming languages, strings are implemented as arrays of characters.</p>
+    <p><b>Real-life Example:</b> Your name, a sentence, a password, a URL, text messages.</p>
+    <p><b>Operations:</b></p>
+    <ul>
+      <li><b>Length:</b> Find number of characters - O(n) or O(1) depending on implementation</li>
+      <li><b>Concatenation:</b> Join two strings - O(n+m)</li>
+      <li><b>Substring:</b> Extract part of string - O(k) where k is substring length</li>
+      <li><b>Comparison:</b> Compare two strings - O(min(n,m))</li>
+      <li><b>Search:</b> Find substring - O(n×m) naive, O(n+m) optimized</li>
+      <li><b>Replace:</b> Replace characters - O(n)</li>
+    </ul>
+    <p><b>Time & Space Complexity:</b></p>
+    <ul>
+      <li>Access character: O(1)</li>
+      <li>Length: O(1) or O(n)</li>
+      <li>Concatenation: O(n+m)</li>
+      <li>Substring search: O(n×m) worst case</li>
+      <li>Space: O(n) for n characters</li>
+    </ul>
+    <p><b>Advantages:</b> Easy to manipulate, widely supported, efficient for text processing.</p>
+    <p><b>Disadvantages:</b> Immutable in some languages (creates new strings), can be memory intensive for large texts.</p>
+    <p><b>Use Cases:</b> Text processing, parsing, pattern matching, data validation, user interfaces, file handling.</p>
+    
+    <h2>5. String Operations</h2>
+    
+    <h3>5.1 String Length</h3>
+    <p>Count the number of characters in a string.</p>
+    
+    <h3>5.2 String Concatenation</h3>
+    <p>Join two or more strings together to form a new string.</p>
+    
+    <h3>5.3 String Comparison</h3>
+    <p>Compare two strings lexicographically (alphabetically).</p>
+    
+    <h3>5.4 Substring Extraction</h3>
+    <p>Extract a portion of a string from a given start to end position.</p>
+    
+    <h3>5.5 Pattern Matching</h3>
+    <p>Find occurrences of a substring (pattern) within a string.</p>
+    
+    <h2>AKTU Exam Notes</h2>
+    <ul>
+      <li><b>Array:</b> Collection of same-type elements in contiguous memory</li>
+      <li><b>1D Array:</b> Linear arrangement, accessed by single index</li>
+      <li><b>2D Array:</b> Matrix structure, accessed by [row][column]</li>
+      <li><b>Array Access:</b> O(1) - fastest operation</li>
+      <li><b>Insertion/Deletion:</b> O(n) - requires shifting</li>
+      <li><b>String:</b> Sequence of characters, often implemented as character array</li>
+      <li><b>String Operations:</b> Concatenation O(n+m), Comparison O(n), Search O(n×m)</li>
+      <li><b>Memory:</b> Arrays use contiguous memory, efficient for cache</li>
+      <li><b>Index:</b> Usually starts from 0 (zero-indexed)</li>
+      <li><b>Fixed Size:</b> Static arrays have fixed size, dynamic arrays can grow</li>
+    </ul>
+  
+    <!-- Navigation for Module Sections -->
+    <div style="margin-top: 40px; padding: 20px; background-color: #f9f9f9; border-radius: 8px; border: 1px solid #ddd;">
+      <h3 style="color: #4a90e2; margin-bottom: 15px;">Navigate Through This Experiment:</h3>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+        <a href="aim.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px; ">Aim</a>
+        <a href="theory.html" style="padding: 10px 15px; background-color: #007BFF; color: white; text-decoration: none; border-radius: 4px; font-weight: bold;">Theory</a>
+        <a href="algorithm.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px; ">Algorithm</a>
+        <a href="sim.html" style="padding: 10px 15px; background-color: #ff9800; color: white; text-decoration: none; border-radius: 4px; font-weight: bold;">Simulation</a>
+        <a href="output.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px; ">Output</a>
+        <a href="result.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px; ">Result</a>
+        <a href="practice.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px; ">Practice</a>
+      </div>
+    </div>
+
+  </main>
+  <!-- Modal Menu -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <div class="modal-header">
+        <img src="../logo.jpg" alt="Logo" class="modal-logo"/>
+        <span class="close-btn" id="closeModal">&times;</span>
+      </div>
+      <ul class="modal-menu">
+        <li><a href="../index.html">Introduction</a></li>
+        <li><a href="../objective.html">Objective</a></li>
+        <li><a href="../LOE.html">List of experiments</a></li>
+        <li><a href="../taraud.html">Target Audience</a></li>
+        <li><a href="../coal.html">Course Alignment</a></li>
+        <li><a href="../feed.html">Feedback</a></li>
+      </ul>
+    </div>
+  </div>
+  <script src="../script.js"></script>
+</body>
+</html>

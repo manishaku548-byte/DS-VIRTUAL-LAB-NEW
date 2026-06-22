@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 7 Simulation - Sorting</title>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .sim-box { border: 1px solid #ccc; padding: 16px; margin: 16px 0; border-radius: 8px; background-color: #f9f9f9; }
+    .sim-controls { margin-bottom: 12px; }
+    .sim-controls label { margin-right: 10px; font-weight: 500; }
+    .sim-controls input { padding: 5px; margin: 0 5px; width: 200px; }
+    .sim-controls button { padding: 8px 16px; background-color: #007BFF; color: white; border: none; border-radius: 4px; cursor: pointer; margin-left: 10px; }
+    .sim-controls button:hover { background-color: #0056b3; }
+    .sim-output { font-family: monospace; background: white; padding: 12px; border-radius: 4px; border: 1px solid #ddd; min-height: 50px; }
+    .step-highlight { background-color: lightyellow; padding: 2px 4px; }
+    .complexity-box { margin-top: 15px; padding: 10px; background-color: #e7f3ff; border-left: 4px solid #007BFF; }
+    .array-visual { margin: 20px 0; padding: 15px; background: white; border-radius: 8px; border: 1px solid #ddd; }
+    .array-container { display: flex; justify-content: center; align-items: flex-end; gap: 10px; flex-wrap: wrap; margin: 15px 0; }
+    .array-element { width: 50px; height: 50px; border: 2px solid #333; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 18px; background-color: #fff; transition: all 0.3s; }
+    .array-element.comparing { background-color: #FFD700; border-color: #FF8C00; transform: scale(1.1); }
+    .array-element.swapping { background-color: #FF6347; border-color: #DC143C; }
+    .array-element.sorted { background-color: #90EE90; border-color: #006400; }
+    .array-element.pivot { background-color: #87CEEB; border-color: #4682B4; }
+    .algorithm-selector { margin: 15px 0; padding: 10px; background-color: #f0f0f0; border-radius: 4px; }
+    .algorithm-selector select { padding: 8px; font-size: 14px; width: 200px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="menu-bar">
+      <div class="menu-icon" id="menuToggle">&#9776;</div>
+      <div class="logo">
+        <img src="../logo.jpg" alt="Virtual Labs Logo" />
+      </div>
+    </div>
+    <div class="orange-line"></div>
+    <h2 align="left" style="color:#4a90e2"><div class="section">Computer Science and Engineering</div></h2>
+  </header>
+  <main class="content">
+    <h1 align="center">Simulation: Sorting Algorithms</h1>
+    <p>Bubble Sort, Selection Sort, Insertion Sort, Merge Sort, and Quick Sort simulations demonstrate step-by-step element comparisons and swaps.</p>
+  
+    <div class="sim-box">
+      <h3>Sorting Algorithm Simulation</h3>
+      <div class="sim-controls">
+        <label>Array (comma-separated): 
+          <input type="text" id="arrayInput" value="64, 34, 25, 12, 22, 11, 90" style="width: 250px;">
+        </label>
+        <button onclick="resetArray()">Reset Array</button>
+      </div>
+      
+      <div class="algorithm-selector">
+        <label><strong>Select Algorithm: </strong>
+          <select id="algorithmSelect">
+            <option value="bubble">Bubble Sort</option>
+            <option value="selection">Selection Sort</option>
+            <option value="insertion">Insertion Sort</option>
+            <option value="merge">Merge Sort</option>
+            <option value="quick">Quick Sort</option>
+          </select>
+        </label>
+        <button onclick="runSorting()" style="margin-left: 15px;">Run Sorting</button>
+        <button onclick="resetVisualization()">Reset Visualization</button>
+      </div>
+      
+      <div class="array-visual">
+        <h4>Array Visualization:</h4>
+        <div class="array-container" id="arrayVisualization"></div>
+      </div>
+      
+      <div class="sim-output" id="sortingOutput">Select an algorithm and click "Run Sorting" to see step-by-step execution...</div>
+      
+      <div class="complexity-box" id="complexityInfo">
+        <strong>Time Complexity:</strong> Varies by algorithm<br>
+        <strong>Space Complexity:</strong> Varies by algorithm<br>
+        Select an algorithm to see specific complexity details.
+      </div>
+    </div>
+    
+    <script>
+      let originalArray = [];
+      let currentArray = [];
+      let sortingSteps = [];
+      let currentStep = 0;
+      
+      const complexities = {
+        bubble: {
+          time: "Best: O(n), Average: O(n²), Worst: O(n²)",
+          space: "O(1)"
+        },
+        selection: {
+          time: "O(n²) all cases",
+          space: "O(1)"
+        },
+        insertion: {
+          time: "Best: O(n), Average: O(n²), Worst: O(n²)",
+          space: "O(1)"
+        },
+        merge: {
+          time: "O(n log n) all cases",
+          space: "O(n)"
+        },
+        quick: {
+          time: "Best: O(n log n), Average: O(n log n), Worst: O(n²)",
+          space: "O(log n)"
+        }
+      };
+      
+      function resetArray() {
+        const input = document.getElementById('arrayInput').value;
+        originalArray = input.split(',').map(x => parseInt(x.trim())).filter(x => !isNaN(x));
+        if (originalArray.length === 0) {
+          alert('Please enter valid numbers');
+          originalArray = [64, 34, 25, 12, 22, 11, 90];
+          document.getElementById('arrayInput').value = originalArray.join(', ');
+        }
+        currentArray = [...originalArray];
+        visualizeArray();
+        resetVisualization();
+      }
+      
+      function visualizeArray(indices = {}) {
+        const container = document.getElementById('arrayVisualization');
+        container.innerHTML = '';
+        
+        currentArray.forEach((val, idx) => {
+          const element = document.createElement('div');
+          element.className = 'array-element';
+          element.textContent = val;
+          element.style.height = (val * 3) + 'px';
+          
+          if (indices.comparing && (idx === indices.comparing[0] || idx === indices.comparing[1])) {
+            element.classList.add('comparing');
+          }
+          if (indices.swapping && (idx === indices.swapping[0] || idx === indices.swapping[1])) {
+            element.classList.add('swapping');
+          }
+          if (indices.sorted && indices.sorted.includes(idx)) {
+            element.classList.add('sorted');
+          }
+          if (indices.pivot === idx) {
+            element.classList.add('pivot');
+          }
+          
+          container.appendChild(element);
+        });
+      }
+      
+      function runSorting() {
+        const algorithm = document.getElementById('algorithmSelect').value;
+        resetArray();
+        
+        // Update complexity info
+        const info = complexities[algorithm];
+        document.getElementById('complexityInfo').innerHTML = `
+          <strong>Time Complexity:</strong> ${info.time}<br>
+          <strong>Space Complexity:</strong> ${info.space}
+        `;
+        
+        sortingSteps = [];
+        currentStep = 0;
+        
+        switch(algorithm) {
+          case 'bubble':
+            bubbleSort();
+            break;
+          case 'selection':
+            selectionSort();
+            break;
+          case 'insertion':
+            insertionSort();
+            break;
+          case 'merge':
+            mergeSort();
+            break;
+          case 'quick':
+            quickSort();
+            break;
+        }
+        
+        displaySteps();
+      }
+      
+      function bubbleSort() {
+        const arr = [...originalArray];
+        const n = arr.length;
+        let stepNum = 1;
+        
+        sortingSteps.push({
+          array: [...arr],
+          message: `Starting Bubble Sort with array: [${arr.join(', ')}]`,
+          indices: {}
+        });
+        
+        for (let i = 0; i < n - 1; i++) {
+          for (let j = 0; j < n - i - 1; j++) {
+            sortingSteps.push({
+              array: [...arr],
+              message: `Step ${stepNum}: Compare arr[${j}]=${arr[j]} and arr[${j+1}]=${arr[j+1]}`,
+              indices: { comparing: [j, j+1] }
+            });
+            stepNum++;
+            
+            if (arr[j] > arr[j+1]) {
+              [arr[j], arr[j+1]] = [arr[j+1], arr[j]];
+              sortingSteps.push({
+                array: [...arr],
+                message: `Step ${stepNum}: Swap ${arr[j+1]} and ${arr[j]} → [${arr.join(', ')}]`,
+                indices: { swapping: [j, j+1] }
+              });
+              stepNum++;
+            } else {
+              sortingSteps.push({
+                array: [...arr],
+                message: `Step ${stepNum}: No swap needed (${arr[j]} ≤ ${arr[j+1]})`,
+                indices: { comparing: [j, j+1] }
+              });
+              stepNum++;
+            }
+          }
+          sortingSteps.push({
+            array: [...arr],
+            message: `End of pass ${i+1}: Largest element bubbled to position ${n-i-1}`,
+            indices: { sorted: Array.from({length: i+1}, (_, k) => n-1-k) }
+          });
+        }
+        
+        sortingSteps.push({
+          array: [...arr],
+          message: `✓ Sorting Complete! Final array: [${arr.join(', ')}]`,
+          indices: { sorted: Array.from({length: n}, (_, i) => i) }
+        });
+      }
+      
+      function selectionSort() {
+        const arr = [...originalArray];
+        const n = arr.length;
+        let stepNum = 1;
+        
+        sortingSteps.push({
+          array: [...arr],
+          message: `Starting Selection Sort with array: [${arr.join(', ')}]`,
+          indices: {}
+        });
+        
+        for (let i = 0; i < n - 1; i++) {
+          let minIdx = i;
+          sortingSteps.push({
+            array: [...arr],
+            message: `Step ${stepNum}: Find minimum in unsorted portion starting from index ${i}`,
+            indices: { comparing: [i] }
+          });
+          stepNum++;
+          
+          for (let j = i + 1; j < n; j++) {
+            sortingSteps.push({
+              array: [...arr],
+              message: `Step ${stepNum}: Compare arr[${j}]=${arr[j]} with current min arr[${minIdx}]=${arr[minIdx]}`,
+              indices: { comparing: [j, minIdx] }
+            });
+            stepNum++;
+            
+            if (arr[j] < arr[minIdx]) {
+              minIdx = j;
+              sortingSteps.push({
+                array: [...arr],
+                message: `Step ${stepNum}: New minimum found at index ${minIdx} (value: ${arr[minIdx]})`,
+                indices: { comparing: [minIdx] }
+              });
+              stepNum++;
+            }
+          }
+          
+          if (minIdx !== i) {
+            [arr[i], arr[minIdx]] = [arr[minIdx], arr[i]];
+            sortingSteps.push({
+              array: [...arr],
+              message: `Step ${stepNum}: Swap arr[${i}] and arr[${minIdx]} → [${arr.join(', ')}]`,
+              indices: { swapping: [i, minIdx] }
+            });
+            stepNum++;
+          }
+          
+          sortingSteps.push({
+            array: [...arr],
+            message: `Element at index ${i} is now in correct position`,
+            indices: { sorted: Array.from({length: i+1}, (_, k) => k) }
+          });
+        }
+        
+        sortingSteps.push({
+          array: [...arr],
+          message: `✓ Sorting Complete! Final array: [${arr.join(', ')}]`,
+          indices: { sorted: Array.from({length: n}, (_, i) => i) }
+        });
+      }
+      
+      function insertionSort() {
+        const arr = [...originalArray];
+        const n = arr.length;
+        let stepNum = 1;
+        
+        sortingSteps.push({
+          array: [...arr],
+          message: `Starting Insertion Sort with array: [${arr.join(', ')}]`,
+          indices: {}
+        });
+        
+        for (let i = 1; i < n; i++) {
+          const key = arr[i];
+          let j = i - 1;
+          
+          sortingSteps.push({
+            array: [...arr],
+            message: `Step ${stepNum}: Insert arr[${i}]=${key} into sorted portion`,
+            indices: { comparing: [i] }
+          });
+          stepNum++;
+          
+          while (j >= 0 && arr[j] > key) {
+            sortingSteps.push({
+              array: [...arr],
+              message: `Step ${stepNum}: Shift arr[${j}]=${arr[j]} to the right`,
+              indices: { comparing: [j, j+1] }
+            });
+            stepNum++;
+            
+            arr[j + 1] = arr[j];
+            j--;
+          }
+          
+          arr[j + 1] = key;
+          sortingSteps.push({
+            array: [...arr],
+            message: `Step ${stepNum}: Insert ${key} at position ${j+1} → [${arr.join(', ')}]`,
+            indices: { sorted: Array.from({length: i+1}, (_, k) => k) }
+          });
+          stepNum++;
+        }
+        
+        sortingSteps.push({
+          array: [...arr],
+          message: `✓ Sorting Complete! Final array: [${arr.join(', ')}]`,
+          indices: { sorted: Array.from({length: n}, (_, i) => i) }
+        });
+      }
+      
+      function mergeSort() {
+        const arr = [...originalArray];
+        sortingSteps.push({
+          array: [...arr],
+          message: `Starting Merge Sort with array: [${arr.join(', ')}]`,
+          indices: {}
+        });
+        
+        function merge(left, right, startIdx) {
+          let result = [];
+          let i = 0, j = 0;
+          
+          while (i < left.length && j < right.length) {
+            if (left[i] <= right[j]) {
+              result.push(left[i]);
+              i++;
+            } else {
+              result.push(right[j]);
+              j++;
+            }
+          }
+          
+          return result.concat(left.slice(i)).concat(right.slice(j));
+        }
+        
+        function mergeSortRecursive(arr, startIdx = 0) {
+          if (arr.length <= 1) return arr;
+          
+          const mid = Math.floor(arr.length / 2);
+          const left = mergeSortRecursive(arr.slice(0, mid), startIdx);
+          const right = mergeSortRecursive(arr.slice(mid), startIdx + mid);
+          
+          sortingSteps.push({
+            array: [...originalArray],
+            message: `Merge: [${left.join(', ')}] + [${right.join(', ')}]`,
+            indices: {}
+          });
+          
+          return merge(left, right, startIdx);
+        }
+        
+        const sorted = mergeSortRecursive(arr);
+        currentArray = sorted;
+        
+        sortingSteps.push({
+          array: [...sorted],
+          message: `✓ Sorting Complete! Final array: [${sorted.join(', ')}]`,
+          indices: { sorted: Array.from({length: sorted.length}, (_, i) => i) }
+        });
+      }
+      
+      function quickSort() {
+        const arr = [...originalArray];
+        let stepNum = 1;
+        
+        sortingSteps.push({
+          array: [...arr],
+          message: `Starting Quick Sort with array: [${arr.join(', ')}]`,
+          indices: {}
+        });
+        
+        function partition(arr, low, high) {
+          const pivot = arr[high];
+          let i = low - 1;
+          
+          sortingSteps.push({
+            array: [...arr],
+            message: `Step ${stepNum}: Choose pivot = arr[${high}] = ${pivot}`,
+            indices: { pivot: high }
+          });
+          stepNum++;
+          
+          for (let j = low; j < high; j++) {
+            sortingSteps.push({
+              array: [...arr],
+              message: `Step ${stepNum}: Compare arr[${j}]=${arr[j]} with pivot ${pivot}`,
+              indices: { comparing: [j, high] }
+            });
+            stepNum++;
+            
+            if (arr[j] < pivot) {
+              i++;
+              [arr[i], arr[j]] = [arr[j], arr[i]];
+              sortingSteps.push({
+                array: [...arr],
+                message: `Step ${stepNum}: Swap arr[${i}] and arr[${j}] → [${arr.join(', ')}]`,
+                indices: { swapping: [i, j] }
+              });
+              stepNum++;
+            }
+          }
+          
+          [arr[i + 1], arr[high]] = [arr[high], arr[i + 1]];
+          sortingSteps.push({
+            array: [...arr],
+            message: `Step ${stepNum}: Place pivot at correct position ${i+1}`,
+            indices: { pivot: i+1 }
+          });
+          stepNum++;
+          
+          return i + 1;
+        }
+        
+        function quickSortRecursive(arr, low, high) {
+          if (low < high) {
+            const pi = partition(arr, low, high);
+            quickSortRecursive(arr, low, pi - 1);
+            quickSortRecursive(arr, pi + 1, high);
+          }
+        }
+        
+        quickSortRecursive(arr, 0, arr.length - 1);
+        
+        sortingSteps.push({
+          array: [...arr],
+          message: `✓ Sorting Complete! Final array: [${arr.join(', ')}]`,
+          indices: { sorted: Array.from({length: arr.length}, (_, i) => i) }
+        });
+      }
+      
+      function displaySteps() {
+        const output = document.getElementById('sortingOutput');
+        let html = '';
+        
+        sortingSteps.forEach((step, idx) => {
+          currentArray = step.array;
+          visualizeArray(step.indices);
+          
+          html += `<span class="step-highlight">${step.message}</span><br>`;
+        });
+        
+        output.innerHTML = html;
+        
+        // Animate through steps
+        animateSteps();
+      }
+      
+      function animateSteps() {
+        let stepIdx = 0;
+        const interval = setInterval(() => {
+          if (stepIdx < sortingSteps.length) {
+            const step = sortingSteps[stepIdx];
+            currentArray = step.array;
+            visualizeArray(step.indices);
+            stepIdx++;
+          } else {
+            clearInterval(interval);
+          }
+        }, 1000);
+      }
+      
+      function resetVisualization() {
+        document.getElementById('sortingOutput').innerHTML = 'Select an algorithm and click "Run Sorting" to see step-by-step execution...';
+        sortingSteps = [];
+        currentStep = 0;
+        resetArray();
+      }
+      
+      // Initialize
+      window.onload = function() {
+        resetArray();
+      };
+    </script>
+    
+    <!-- Navigation for Module Sections -->
+    <div style="margin-top: 40px; padding: 20px; background-color: #f9f9f9; border-radius: 8px; border: 1px solid #ddd;">
+      <h3 style="color: #4a90e2; margin-bottom: 15px;">Navigate Through This Experiment:</h3>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+        <a href="sorting_aim.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px; ">Aim</a>
+        <a href="sorting_theory.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px; ">Theory</a>
+        <a href="sorting_algorithm.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px; ">Algorithm</a>
+        <a href="sorting_sim.html" style="padding: 10px 15px; background-color: #ff9800; color: white; text-decoration: none; border-radius: 4px; font-weight: bold;">Simulation</a>
+        <a href="sorting_output.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px; ">Output</a>
+        <a href="sorting_result.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px; ">Result</a>
+        <a href="sorting_practice.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px; ">Practice</a>
+      </div>
+    </div>
+
+  </main>
+  <!-- Modal Menu -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <div class="modal-header">
+        <img src="../logo.jpg" alt="Logo" class="modal-logo"/>
+        <span class="close-btn" id="closeModal">&times;</span>
+      </div>
+      <ul class="modal-menu">
+        <li><a href="../index.html">Introduction</a></li>
+        <li><a href="../objective.html">Objective</a></li>
+        <li><a href="../LOE.html">List of experiments</a></li>
+        <li><a href="../taraud.html">Target Audience</a></li>
+        <li><a href="../coal.html">Course Alignment</a></li>
+        <li><a href="../feed.html">Feedback</a></li>
+      </ul>
+    </div>
+  </div>
+  <script src="../script.js"></script>
+</body>
+</html>

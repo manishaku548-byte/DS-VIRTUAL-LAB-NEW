@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 3 Algorithm - Queue</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header>
+    <div class="menu-bar">
+      <div class="menu-icon" id="menuToggle">&#9776;</div>
+      <div class="logo">
+        <img src="../logo.jpg" alt="Virtual Labs Logo" />
+      </div>
+    </div>
+    <div class="orange-line"></div>
+    <h2 align="left" style="color:#4a90e2"><div class="section">Computer Science and Engineering</div></h2>
+  </header>
+  <main class="content">
+    <h1 align="center">Algorithm</h1>
+    
+    <h2>Algorithm 1: Enqueue Operation</h2>
+    <ol>
+      <li>Start</li>
+      <li>Read element <code>x</code> to enqueue</li>
+      <li>If <code>rear >= MAX_SIZE - 1</code>, display "Queue Overflow" and stop</li>
+      <li><code>rear = rear + 1</code></li>
+      <li><code>queue[rear] = x</code></li>
+      <li>If <code>front == -1</code>, then <code>front = 0</code></li>
+      <li>Display "Element enqueued successfully"</li>
+      <li>Stop</li>
+    </ol>
+    <p><b>Time Complexity:</b> O(1)</p>
+    
+    <h2>Algorithm 2: Dequeue Operation</h2>
+    <ol>
+      <li>Start</li>
+      <li>If <code>front == -1</code> or <code>front > rear</code>, display "Queue Underflow" and stop</li>
+      <li><code>x = queue[front]</code></li>
+      <li><code>front = front + 1</code></li>
+      <li>If <code>front > rear</code>, then <code>front = rear = -1</code></li>
+      <li>Return <code>x</code></li>
+      <li>Stop</li>
+    </ol>
+    <p><b>Time Complexity:</b> O(1)</p>
+  
+    <!-- Navigation for Module Sections -->
+    <div style="margin-top: 40px; padding: 20px; background-color: #f9f9f9; border-radius: 8px; border: 1px solid #ddd;">
+      <h3 style="color: #4a90e2; margin-bottom: 15px;">Navigate Through This Experiment:</h3>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+        <a href="queue_aim.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px; ">Aim</a>
+        <a href="queue_theory.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px; ">Theory</a>
+        <a href="queue_algorithm.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px; ">Algorithm</a>
+        <a href="queue_sim.html" style="padding: 10px 15px; background-color: #ff9800; color: white; text-decoration: none; border-radius: 4px; font-weight: bold;">Simulation</a>
+        <a href="queue_output.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px; ">Output</a>
+        <a href="queue_result.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px; ">Result</a>
+        <a href="queue_practice.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px; ">Practice</a>
+      </div>
+    </div>
+
+  </main>
+  <!-- Modal Menu -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <div class="modal-header">
+        <img src="../logo.jpg" alt="Logo" class="modal-logo"/>
+        <span class="close-btn" id="closeModal">&times;</span>
+      </div>
+      <ul class="modal-menu">
+        <li><a href="../index.html">Introduction</a></li>
+        <li><a href="../objective.html">Objective</a></li>
+        <li><a href="../LOE.html">List of experiments</a></li>
+        <li><a href="../taraud.html">Target Audience</a></li>
+        <li><a href="../coal.html">Course Alignment</a></li>
+        <li><a href="../feed.html">Feedback</a></li>
+      </ul>
+    </div>
+  </div>
+  <script src="../script.js"></script>
+</body>
+</html>

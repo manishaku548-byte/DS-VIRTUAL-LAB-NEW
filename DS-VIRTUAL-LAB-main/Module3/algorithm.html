@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 3 Algorithm - Stack</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header>
+    <div class="menu-bar">
+      <div class="menu-icon" id="menuToggle">&#9776;</div>
+      <div class="logo">
+        <img src="../logo.jpg" alt="Virtual Labs Logo" />
+      </div>
+    </div>
+    <div class="orange-line"></div>
+    <h2 align="left" style="color:#4a90e2"><div class="section">Computer Science and Engineering</div></h2>
+  </header>
+  <main class="content">
+    <h1 align="center">Algorithm</h1>
+    
+    <h2>Algorithm 1: Push Operation (Array Implementation)</h2>
+    <ol>
+      <li>Start</li>
+      <li>Read element <code>x</code> to push</li>
+      <li>If <code>top >= MAX_SIZE - 1</code>, then:
+        <ul>
+          <li>Display "Stack Overflow"</li>
+          <li>Stop</li>
+        </ul>
+      </li>
+      <li><code>top = top + 1</code></li>
+      <li><code>stack[top] = x</code></li>
+      <li>Display "Element pushed successfully"</li>
+      <li>Stop</li>
+    </ol>
+    <p><b>Time Complexity:</b> O(1)</p>
+    
+    <h2>Algorithm 2: Pop Operation (Array Implementation)</h2>
+    <ol>
+      <li>Start</li>
+      <li>If <code>top == -1</code>, then:
+        <ul>
+          <li>Display "Stack Underflow"</li>
+          <li>Stop</li>
+        </ul>
+      </li>
+      <li><code>x = stack[top]</code></li>
+      <li><code>top = top - 1</code></li>
+      <li>Return <code>x</code></li>
+      <li>Display "Element popped successfully"</li>
+      <li>Stop</li>
+    </ol>
+    <p><b>Time Complexity:</b> O(1)</p>
+    
+    <h2>Algorithm 3: Infix to Postfix Conversion</h2>
+    <ol>
+      <li>Start</li>
+      <li>Initialize empty stack and empty postfix string</li>
+      <li>Scan infix expression from left to right</li>
+      <li>For each character:
+        <ul>
+          <li>If operand: Add to postfix</li>
+          <li>If '(': Push to stack</li>
+          <li>If ')': Pop until '(' and add to postfix</li>
+          <li>If operator: Pop operators with higher/equal precedence, then push current operator</li>
+        </ul>
+      </li>
+      <li>Pop remaining operators from stack</li>
+      <li>Return postfix expression</li>
+      <li>Stop</li>
+    </ol>
+    <p><b>Time Complexity:</b> O(n) where n is expression length</p>
+    
+    <h2>Algorithm 4: Postfix Expression Evaluation</h2>
+    <ol>
+      <li>Start</li>
+      <li>Initialize empty stack</li>
+      <li>Scan postfix expression from left to right</li>
+      <li>For each character:
+        <ul>
+          <li>If operand: Push to stack</li>
+          <li>If operator: Pop two operands, perform operation, push result</li>
+        </ul>
+      </li>
+      <li>Return top of stack (final result)</li>
+      <li>Stop</li>
+    </ol>
+    <p><b>Time Complexity:</b> O(n)</p>
+    
+    <h2>AKTU Exam Notes</h2>
+    <ul>
+      <li>Push: Check overflow, increment top, insert element</li>
+      <li>Pop: Check underflow, store top element, decrement top</li>
+      <li>Infix to Postfix: Use stack for operator precedence</li>
+      <li>Postfix Evaluation: Push operands, pop and evaluate for operators</li>
+    </ul>
+  
+    <!-- Navigation for Module Sections -->
+    <div style="margin-top: 40px; padding: 20px; background-color: #f9f9f9; border-radius: 8px; border: 1px solid #ddd;">
+      <h3 style="color: #4a90e2; margin-bottom: 15px;">Navigate Through This Experiment:</h3>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+        <a href="aim.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px; ">Aim</a>
+        <a href="theory.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px; ">Theory</a>
+        <a href="algorithm.html" style="padding: 10px 15px; background-color: #007BFF; color: white; text-decoration: none; border-radius: 4px; font-weight: bold;">Algorithm</a>
+        <a href="sim.html" style="padding: 10px 15px; background-color: #ff9800; color: white; text-decoration: none; border-radius: 4px; font-weight: bold;">Simulation</a>
+        <a href="output.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px; ">Output</a>
+        <a href="result.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px; ">Result</a>
+        <a href="practice.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px; ">Practice</a>
+      </div>
+    </div>
+
+  </main>
+  <!-- Modal Menu -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <div class="modal-header">
+        <img src="../logo.jpg" alt="Logo" class="modal-logo"/>
+        <span class="close-btn" id="closeModal">&times;</span>
+      </div>
+      <ul class="modal-menu">
+        <li><a href="../index.html">Introduction</a></li>
+        <li><a href="../objective.html">Objective</a></li>
+        <li><a href="../LOE.html">List of experiments</a></li>
+        <li><a href="../taraud.html">Target Audience</a></li>
+        <li><a href="../coal.html">Course Alignment</a></li>
+        <li><a href="../feed.html">Feedback</a></li>
+      </ul>
+    </div>
+  </div>
+  <script src="../script.js"></script>
+</body>
+</html>

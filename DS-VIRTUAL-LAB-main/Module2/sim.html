@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 2 Simulation - Arrays and Strings</title>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .sim-box { border: 1px solid #ccc; padding: 16px; margin: 16px 0; border-radius: 8px; background-color: #f9f9f9; }
+    .sim-controls { margin-bottom: 12px; }
+    .sim-controls label { margin-right: 10px; font-weight: 500; }
+    .sim-controls input { padding: 5px; margin: 0 5px; width: 80px; }
+    .sim-controls button { padding: 8px 16px; background-color: #007BFF; color: white; border: none; border-radius: 4px; cursor: pointer; margin-left: 10px; }
+    .sim-controls button:hover { background-color: #0056b3; }
+    .sim-output { font-family: monospace; background: white; padding: 12px; border-radius: 4px; border: 1px solid #ddd; min-height: 50px; }
+    .array-display { display: flex; gap: 5px; margin: 10px 0; flex-wrap: wrap; }
+    .array-element { padding: 8px 12px; background-color: #e7f3ff; border: 2px solid #007BFF; border-radius: 4px; font-weight: bold; min-width: 40px; text-align: center; }
+    .array-element.highlight { background-color: #ffeb3b; border-color: #ff9800; }
+    .array-element.shift { background-color: #c8e6c9; border-color: #4caf50; }
+    .step-highlight { background-color: lightyellow; padding: 2px 4px; }
+    .complexity-box { margin-top: 15px; padding: 10px; background-color: #e7f3ff; border-left: 4px solid #007BFF; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="menu-bar">
+      <div class="menu-icon" id="menuToggle">&#9776;</div>
+      <div class="logo">
+        <img src="../logo.jpg" alt="Virtual Labs Logo" />
+      </div>
+    </div>
+    <div class="orange-line"></div>
+    <h2 align="left" style="color:#4a90e2"><div class="section">Computer Science and Engineering</div></h2>
+  </header>
+  <main class="content">
+    <h1 align="center">Simulation: Array and String Operations</h1>
+    
+    <div class="sim-box">
+      <h3>Simulation 1: Insert Element in Array</h3>
+      <div class="sim-controls">
+        <label>Array (comma-separated): <input type="text" id="insertArray" value="10, 20, 30, 40" style="width: 150px;"></label>
+        <label>Element: <input type="number" id="insertElement" value="25" style="width: 80px;"></label>
+        <label>Position: <input type="number" id="insertPos" value="2" style="width: 60px;"></label>
+        <button onclick="runInsertSimulation()">Insert</button>
+        <button onclick="resetInsertSimulation()">Reset</button>
+      </div>
+      <div id="insertArrayDisplay" class="array-display"></div>
+      <div class="sim-output" id="insertOutput">Click "Insert" to see step-by-step execution...</div>
+      <div class="complexity-box">
+        <strong>Time Complexity:</strong> O(n) - Shifting elements requires n operations in worst case<br>
+        <strong>Space Complexity:</strong> O(1) - Only using constant extra space
+      </div>
+    </div>
+    
+    <div class="sim-box">
+      <h3>Simulation 2: Delete Element from Array</h3>
+      <div class="sim-controls">
+        <label>Array (comma-separated): <input type="text" id="deleteArray" value="10, 20, 30, 40, 50" style="width: 150px;"></label>
+        <label>Position: <input type="number" id="deletePos" value="2" style="width: 60px;"></label>
+        <button onclick="runDeleteSimulation()">Delete</button>
+        <button onclick="resetDeleteSimulation()">Reset</button>
+      </div>
+      <div id="deleteArrayDisplay" class="array-display"></div>
+      <div class="sim-output" id="deleteOutput">Click "Delete" to see step-by-step execution...</div>
+      <div class="complexity-box">
+        <strong>Time Complexity:</strong> O(n) - Shifting elements requires n operations in worst case<br>
+        <strong>Space Complexity:</strong> O(1)
+      </div>
+    </div>
+    
+    <div class="sim-box">
+      <h3>Simulation 3: 2D Array Traversal</h3>
+      <div class="sim-controls">
+        <label>Rows: <input type="number" id="rows" value="3" style="width: 60px;"></label>
+        <label>Columns: <input type="number" id="cols" value="3" style="width: 60px;"></label>
+        <button onclick="run2DTraversal()">Traverse</button>
+        <button onclick="reset2DTraversal()">Reset</button>
+      </div>
+      <div id="matrixDisplay" style="margin: 10px 0;"></div>
+      <div class="sim-output" id="traversalOutput">Click "Traverse" to see step-by-step execution...</div>
+      <div class="complexity-box">
+        <strong>Time Complexity:</strong> O(m×n) - Must visit each element once<br>
+        <strong>Space Complexity:</strong> O(1) - Only using loop variables
+      </div>
+    </div>
+    
+    <div class="sim-box">
+      <h3>Simulation 4: String Concatenation</h3>
+      <div class="sim-controls">
+        <label>String 1: <input type="text" id="str1" value="Hello" style="width: 120px;"></label>
+        <label>String 2: <input type="text" id="str2" value="World" style="width: 120px;"></label>
+        <button onclick="runConcatSimulation()">Concatenate</button>
+        <button onclick="resetConcatSimulation()">Reset</button>
+      </div>
+      <div class="sim-output" id="concatOutput">Click "Concatenate" to see step-by-step execution...</div>
+      <div class="complexity-box">
+        <strong>Time Complexity:</strong> O(n+m) - Must copy all characters from both strings<br>
+        <strong>Space Complexity:</strong> O(n+m) - New string of length n+m
+      </div>
+    </div>
+    
+    <script>
+      function displayArray(arr, containerId, highlightIndex = -1, shiftIndices = []) {
+        var container = document.getElementById(containerId);
+        container.innerHTML = '';
+        for (var i = 0; i < arr.length; i++) {
+          var elem = document.createElement('div');
+          elem.className = 'array-element';
+          elem.textContent = arr[i];
+          if (i === highlightIndex) {
+            elem.classList.add('highlight');
+          }
+          if (shiftIndices.includes(i)) {
+            elem.classList.add('shift');
+          }
+          container.appendChild(elem);
+        }
+      }
+      
+      function runInsertSimulation() {
+        var input = document.getElementById('insertArray').value;
+        var arr = input.split(',').map(function(x) { return parseInt(x.trim()); });
+        var element = parseInt(document.getElementById('insertElement').value);
+        var pos = parseInt(document.getElementById('insertPos').value);
+        
+        if (arr.some(isNaN) || isNaN(element) || isNaN(pos) || pos < 0 || pos > arr.length) {
+          alert('Invalid input. Position must be between 0 and ' + arr.length);
+          return;
+        }
+        
+        var steps = '<b>Step-by-step insertion:</b><br><br>';
+        steps += 'Original array: [' + arr.join(', ') + ']<br>';
+        steps += 'Insert element ' + element + ' at position ' + pos + '<br><br>';
+        
+        displayArray(arr, 'insertArrayDisplay');
+        
+        // Show shifting
+        steps += '<span class="step-highlight">Step 1:</span> Shift elements from position ' + pos + ' to the right<br>';
+        for (var i = arr.length - 1; i >= pos; i--) {
+          steps += '  arr[' + (i + 1) + '] = arr[' + i + '] = ' + arr[i] + '<br>';
+        }
+        
+        arr.splice(pos, 0, element);
+        displayArray(arr, 'insertArrayDisplay', pos);
+        
+        steps += '<br><span class="step-highlight">Step 2:</span> Insert element at position ' + pos + '<br>';
+        steps += '  arr[' + pos + '] = ' + element + '<br><br>';
+        steps += '<b>Result:</b> [' + arr.join(', ') + ']<br>';
+        steps += '<b>Operations:</b> ' + (arr.length - pos) + ' shifts + 1 insert = O(n)';
+        
+        document.getElementById('insertOutput').innerHTML = steps;
+      }
+      
+      function resetInsertSimulation() {
+        document.getElementById('insertArray').value = '10, 20, 30, 40';
+        document.getElementById('insertElement').value = '25';
+        document.getElementById('insertPos').value = '2';
+        document.getElementById('insertArrayDisplay').innerHTML = '';
+        document.getElementById('insertOutput').innerHTML = 'Click "Insert" to see step-by-step execution...';
+      }
+      
+      function runDeleteSimulation() {
+        var input = document.getElementById('deleteArray').value;
+        var arr = input.split(',').map(function(x) { return parseInt(x.trim()); });
+        var pos = parseInt(document.getElementById('deletePos').value);
+        
+        if (arr.some(isNaN) || isNaN(pos) || pos < 0 || pos >= arr.length) {
+          alert('Invalid input. Position must be between 0 and ' + (arr.length - 1));
+          return;
+        }
+        
+        var deletedElement = arr[pos];
+        var steps = '<b>Step-by-step deletion:</b><br><br>';
+        steps += 'Original array: [' + arr.join(', ') + ']<br>';
+        steps += 'Delete element at position ' + pos + ' (value: ' + deletedElement + ')<br><br>';
+        
+        displayArray(arr, 'deleteArrayDisplay', pos);
+        
+        steps += '<span class="step-highlight">Step 1:</span> Shift elements from position ' + (pos + 1) + ' to the left<br>';
+        for (var i = pos; i < arr.length - 1; i++) {
+          steps += '  arr[' + i + '] = arr[' + (i + 1) + '] = ' + arr[i + 1] + '<br>';
+        }
+        
+        arr.splice(pos, 1);
+        displayArray(arr, 'deleteArrayDisplay');
+        
+        steps += '<br><span class="step-highlight">Step 2:</span> Update size (decrease by 1)<br><br>';
+        steps += '<b>Result:</b> [' + arr.join(', ') + ']<br>';
+        steps += '<b>Deleted element:</b> ' + deletedElement + '<br>';
+        steps += '<b>Operations:</b> ' + (arr.length - pos + 1) + ' shifts = O(n)';
+        
+        document.getElementById('deleteOutput').innerHTML = steps;
+      }
+      
+      function resetDeleteSimulation() {
+        document.getElementById('deleteArray').value = '10, 20, 30, 40, 50';
+        document.getElementById('deletePos').value = '2';
+        document.getElementById('deleteArrayDisplay').innerHTML = '';
+        document.getElementById('deleteOutput').innerHTML = 'Click "Delete" to see step-by-step execution...';
+      }
+      
+      function run2DTraversal() {
+        var rows = parseInt(document.getElementById('rows').value);
+        var cols = parseInt(document.getElementById('cols').value);
+        
+        if (rows < 1 || cols < 1 || rows > 10 || cols > 10) {
+          alert('Please enter valid dimensions (1-10)');
+          return;
+        }
+        
+        // Create sample matrix
+        var matrix = [];
+        var count = 1;
+        for (var i = 0; i < rows; i++) {
+          matrix[i] = [];
+          for (var j = 0; j < cols; j++) {
+            matrix[i][j] = count++;
+          }
+        }
+        
+        var steps = '<b>Step-by-step traversal:</b><br><br>';
+        steps += 'Matrix (' + rows + '×' + cols + '):<br>';
+        
+        var matrixHTML = '<table style="border-collapse: collapse; margin: 10px 0;">';
+        for (var i = 0; i < rows; i++) {
+          matrixHTML += '<tr>';
+          for (var j = 0; j < cols; j++) {
+            matrixHTML += '<td style="border: 2px solid #007BFF; padding: 10px; text-align: center; min-width: 50px;">' + matrix[i][j] + '</td>';
+          }
+          matrixHTML += '</tr>';
+        }
+        matrixHTML += '</table>';
+        document.getElementById('matrixDisplay').innerHTML = matrixHTML;
+        
+        steps += 'Traversal order (row by row):<br>';
+        var order = [];
+        for (var i = 0; i < rows; i++) {
+          for (var j = 0; j < cols; j++) {
+            order.push('arr[' + i + '][' + j + '] = ' + matrix[i][j]);
+          }
+        }
+        steps += order.join(' → ') + '<br><br>';
+        steps += '<b>Total elements visited:</b> ' + (rows * cols) + '<br>';
+        steps += '<b>Time Complexity:</b> O(' + rows + '×' + cols + ') = O(m×n)';
+        
+        document.getElementById('traversalOutput').innerHTML = steps;
+      }
+      
+      function reset2DTraversal() {
+        document.getElementById('rows').value = '3';
+        document.getElementById('cols').value = '3';
+        document.getElementById('matrixDisplay').innerHTML = '';
+        document.getElementById('traversalOutput').innerHTML = 'Click "Traverse" to see step-by-step execution...';
+      }
+      
+      function runConcatSimulation() {
+        var str1 = document.getElementById('str1').value;
+        var str2 = document.getElementById('str2').value;
+        
+        if (!str1 || !str2) {
+          alert('Please enter both strings');
+          return;
+        }
+        
+        var steps = '<b>Step-by-step concatenation:</b><br><br>';
+        steps += 'String 1: "' + str1 + '" (length: ' + str1.length + ')<br>';
+        steps += 'String 2: "' + str2 + '" (length: ' + str2.length + ')<br><br>';
+        
+        steps += '<span class="step-highlight">Step 1:</span> Copy characters from String 1<br>';
+        for (var i = 0; i < str1.length; i++) {
+          steps += '  result[' + i + '] = str1[' + i + '] = "' + str1[i] + '"<br>';
+        }
+        
+        steps += '<br><span class="step-highlight">Step 2:</span> Copy characters from String 2<br>';
+        for (var i = 0; i < str2.length; i++) {
+          steps += '  result[' + (str1.length + i) + '] = str2[' + i + '] = "' + str2[i] + '"<br>';
+        }
+        
+        var result = str1 + str2;
+        steps += '<br><b>Result:</b> "' + result + '"<br>';
+        steps += '<b>Total characters copied:</b> ' + (str1.length + str2.length) + '<br>';
+        steps += '<b>Time Complexity:</b> O(' + str1.length + '+' + str2.length + ') = O(n+m)';
+        
+        document.getElementById('concatOutput').innerHTML = steps;
+      }
+      
+      function resetConcatSimulation() {
+        document.getElementById('str1').value = 'Hello';
+        document.getElementById('str2').value = 'World';
+        document.getElementById('concatOutput').innerHTML = 'Click "Concatenate" to see step-by-step execution...';
+      }
+    </script>
+  
+    <!-- Navigation for Module Sections -->
+    <div style="margin-top: 40px; padding: 20px; background-color: #f9f9f9; border-radius: 8px; border: 1px solid #ddd;">
+      <h3 style="color: #4a90e2; margin-bottom: 15px;">Navigate Through This Experiment:</h3>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+        <a href="aim.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px; ">Aim</a>
+        <a href="theory.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px; ">Theory</a>
+        <a href="algorithm.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px; ">Algorithm</a>
+        <a href="sim.html" style="padding: 10px 15px; background-color: #ff9800; color: white; text-decoration: none; border-radius: 4px; font-weight: bold;">Simulation</a>
+        <a href="output.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px; ">Output</a>
+        <a href="result.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px; ">Result</a>
+        <a href="practice.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px; ">Practice</a>
+      </div>
+    </div>
+
+  </main>
+  <!-- Modal Menu -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <div class="modal-header">
+        <img src="../logo.jpg" alt="Logo" class="modal-logo"/>
+        <span class="close-btn" id="closeModal">&times;</span>
+      </div>
+      <ul class="modal-menu">
+        <li><a href="../index.html">Introduction</a></li>
+        <li><a href="../objective.html">Objective</a></li>
+        <li><a href="../LOE.html">List of experiments</a></li>
+        <li><a href="../taraud.html">Target Audience</a></li>
+        <li><a href="../coal.html">Course Alignment</a></li>
+        <li><a href="../feed.html">Feedback</a></li>
+      </ul>
+    </div>
+  </div>
+  <script src="../script.js"></script>
+</body>
+</html>

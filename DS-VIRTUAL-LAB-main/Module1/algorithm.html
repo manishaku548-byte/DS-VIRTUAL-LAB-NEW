@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 1 Algorithm - Introduction to Data Structures</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header>
+    <div class="menu-bar">
+      <div class="menu-icon" id="menuToggle">&#9776;</div>
+      <div class="logo">
+        <img src="../logo.jpg" alt="Virtual Labs Logo" />
+      </div>
+    </div>
+    <div class="orange-line"></div>
+    <h2 align="left" style="color:#4a90e2"><div class="section">Computer Science and Engineering</div></h2>
+  </header>
+  <main class="content">
+    <h1 align="center">Algorithm</h1>
+    
+    <h2>Algorithm 1: Calculate Sum of First N Natural Numbers</h2>
+    <p><b>Problem:</b> Calculate the sum of first n natural numbers and analyze its time complexity.</p>
+    <ol>
+      <li>Start</li>
+      <li>Read the value of n</li>
+      <li>Initialize a variable <code>sum = 0</code></li>
+      <li>Initialize a variable <code>i = 1</code></li>
+      <li>Repeat while <code>i ≤ n</code>:
+        <ul>
+          <li>Add <code>i</code> to <code>sum</code>: <code>sum = sum + i</code></li>
+          <li>Increment <code>i</code> by 1: <code>i = i + 1</code></li>
+        </ul>
+      </li>
+      <li>Display <code>sum</code></li>
+      <li>Stop</li>
+    </ol>
+    <p><b>Time Complexity Analysis:</b></p>
+    <ul>
+      <li>The loop executes n times</li>
+      <li>Each iteration performs constant time operations (addition, increment)</li>
+      <li>Time Complexity: <b>O(n)</b></li>
+    </ul>
+    <p><b>Space Complexity Analysis:</b></p>
+    <ul>
+      <li>Only a few variables are used (sum, i, n)</li>
+      <li>Space Complexity: <b>O(1)</b> (constant space)</li>
+    </ul>
+    
+    <h2>Algorithm 2: Find Maximum Element in an Array</h2>
+    <p><b>Problem:</b> Find the maximum element in an array of n elements.</p>
+    <ol>
+      <li>Start</li>
+      <li>Read array <code>arr[]</code> of size n</li>
+      <li>Initialize <code>max = arr[0]</code></li>
+      <li>Initialize <code>i = 1</code></li>
+      <li>Repeat while <code>i < n</code>:
+        <ul>
+          <li>If <code>arr[i] > max</code>, then <code>max = arr[i]</code></li>
+          <li>Increment <code>i</code> by 1: <code>i = i + 1</code></li>
+        </ul>
+      </li>
+      <li>Display <code>max</code></li>
+      <li>Stop</li>
+    </ol>
+    <p><b>Time Complexity:</b> O(n) - Linear time, as we traverse the array once.</p>
+    <p><b>Space Complexity:</b> O(1) - Only using a constant amount of extra space.</p>
+    
+    <h2>Algorithm 3: Linear Search</h2>
+    <p><b>Problem:</b> Search for an element x in an array.</p>
+    <ol>
+      <li>Start</li>
+      <li>Read array <code>arr[]</code> of size n and element <code>x</code> to search</li>
+      <li>Initialize <code>i = 0</code></li>
+      <li>Repeat while <code>i < n</code>:
+        <ul>
+          <li>If <code>arr[i] == x</code>, then:
+            <ul>
+              <li>Display "Element found at index" <code>i</code></li>
+              <li>Stop</li>
+            </ul>
+          </li>
+          <li>Increment <code>i</code> by 1</li>
+        </ul>
+      </li>
+      <li>Display "Element not found"</li>
+      <li>Stop</li>
+    </ol>
+    <p><b>Time Complexity:</b></p>
+    <ul>
+      <li>Best Case: O(1) - Element found at first position</li>
+      <li>Average Case: O(n/2) ≈ O(n)</li>
+      <li>Worst Case: O(n) - Element not found or at last position</li>
+    </ul>
+    <p><b>Space Complexity:</b> O(1) - Constant space</p>
+    
+    <h2>AKTU Exam Notes</h2>
+    <ul>
+      <li>Always analyze both time and space complexity</li>
+      <li>Focus on worst-case scenario for Big-O notation</li>
+      <li>Ignore constants and lower-order terms</li>
+      <li>Count the number of basic operations (comparisons, assignments, arithmetic)</li>
+      <li>Nested loops usually indicate O(n²) or higher complexity</li>
+    </ul>
+    
+    <!-- Navigation for Module Sections -->
+    <div style="margin-top: 40px; padding: 20px; background-color: #f9f9f9; border-radius: 8px; border: 1px solid #ddd;">
+      <h3 style="color: #4a90e2; margin-bottom: 15px;">Navigate Through This Experiment:</h3>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+        <a href="aim.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px;">Aim</a>
+        <a href="theory.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px;">Theory</a>
+        <a href="algorithm.html" style="padding: 10px 15px; background-color: #007BFF; color: white; text-decoration: none; border-radius: 4px; font-weight: bold;">Algorithm</a>
+        <a href="sim.html" style="padding: 10px 15px; background-color: #ff9800; color: white; text-decoration: none; border-radius: 4px; font-weight: bold;">Simulation</a>
+        <a href="output.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px;">Output</a>
+        <a href="result.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px;">Result</a>
+        <a href="practice.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px;">Practice</a>
+      </div>
+    </div>
+  </main>
+  <!-- Modal Menu -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <div class="modal-header">
+        <img src="../logo.jpg" alt="Logo" class="modal-logo"/>
+        <span class="close-btn" id="closeModal">&times;</span>
+      </div>
+      <ul class="modal-menu">
+        <li><a href="../index.html">Introduction</a></li>
+        <li><a href="../objective.html">Objective</a></li>
+        <li><a href="../LOE.html">List of experiments</a></li>
+        <li><a href="../taraud.html">Target Audience</a></li>
+        <li><a href="../coal.html">Course Alignment</a></li>
+        <li><a href="../feed.html">Feedback</a></li>
+      </ul>
+    </div>
+  </div>
+  <script src="../script.js"></script>
+</body>
+</html>

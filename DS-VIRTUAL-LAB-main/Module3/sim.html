@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 3 Simulation - Stack</title>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .sim-box { border: 1px solid #ccc; padding: 16px; margin: 16px 0; border-radius: 8px; background-color: #f9f9f9; }
+    .sim-controls { margin-bottom: 12px; }
+    .sim-controls label { margin-right: 10px; font-weight: 500; }
+    .sim-controls input { padding: 5px; margin: 0 5px; width: 80px; }
+    .sim-controls button { padding: 8px 16px; background-color: #007BFF; color: white; border: none; border-radius: 4px; cursor: pointer; margin-left: 10px; }
+    .sim-controls button:hover { background-color: #0056b3; }
+    .sim-output { font-family: monospace; background: white; padding: 12px; border-radius: 4px; border: 1px solid #ddd; min-height: 50px; }
+    .stack-display { display: flex; flex-direction: column-reverse; align-items: center; margin: 15px 0; min-height: 200px; }
+    .stack-element { padding: 10px 20px; background-color: #e7f3ff; border: 2px solid #007BFF; border-radius: 4px; font-weight: bold; min-width: 60px; text-align: center; margin: 2px 0; }
+    .stack-element.top { background-color: #ffeb3b; border-color: #ff9800; }
+    .step-highlight { background-color: lightyellow; padding: 2px 4px; }
+    .complexity-box { margin-top: 15px; padding: 10px; background-color: #e7f3ff; border-left: 4px solid #007BFF; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="menu-bar">
+      <div class="menu-icon" id="menuToggle">&#9776;</div>
+      <div class="logo">
+        <img src="../logo.jpg" alt="Virtual Labs Logo" />
+      </div>
+    </div>
+    <div class="orange-line"></div>
+    <h2 align="left" style="color:#4a90e2"><div class="section">Computer Science and Engineering</div></h2>
+  </header>
+  <main class="content">
+    <h1 align="center">Simulation: Stack Operations</h1>
+    
+    <div class="sim-box">
+      <h3>Simulation 1: Stack Push and Pop</h3>
+      <div class="sim-controls">
+        <label>Element: <input type="number" id="pushElement" value="10" style="width: 80px;"></label>
+        <button onclick="pushElement()">Push</button>
+        <button onclick="popElement()">Pop</button>
+        <button onclick="peekElement()">Peek</button>
+        <button onclick="resetStack()">Reset</button>
+      </div>
+      <div id="stackDisplay" class="stack-display">
+        <div style="padding: 10px; color: #666;">Stack is empty</div>
+      </div>
+      <div class="sim-output" id="stackOutput">Click operations to see step-by-step execution...</div>
+      <div class="complexity-box">
+        <strong>Time Complexity:</strong> Push O(1), Pop O(1), Peek O(1)<br>
+        <strong>Space Complexity:</strong> O(n) for n elements
+      </div>
+    </div>
+    
+    <div class="sim-box">
+      <h3>Simulation 2: Infix to Postfix Conversion</h3>
+      <div class="sim-controls">
+        <label>Infix Expression: <input type="text" id="infixExpr" value="A+B*C" style="width: 200px;"></label>
+        <button onclick="convertInfixToPostfix()">Convert</button>
+        <button onclick="resetConversion()">Reset</button>
+      </div>
+      <div class="sim-output" id="conversionOutput">Enter infix expression and click "Convert"...</div>
+      <div class="complexity-box">
+        <strong>Time Complexity:</strong> O(n) - Single pass through expression<br>
+        <strong>Space Complexity:</strong> O(n) - Stack and output string
+      </div>
+    </div>
+    
+    <div class="sim-box">
+      <h3>Simulation 3: Postfix Expression Evaluation</h3>
+      <div class="sim-controls">
+        <label>Postfix Expression: <input type="text" id="postfixExpr" value="23*4+" style="width: 200px;"></label>
+        <button onclick="evaluatePostfix()">Evaluate</button>
+        <button onclick="resetEvaluation()">Reset</button>
+      </div>
+      <div class="sim-output" id="evaluationOutput">Enter postfix expression and click "Evaluate"...</div>
+      <div class="complexity-box">
+        <strong>Time Complexity:</strong> O(n) - Single pass through expression<br>
+        <strong>Space Complexity:</strong> O(n) - Stack for operands
+      </div>
+    </div>
+    
+    <script>
+      var stack = [];
+      var top = -1;
+      var MAX_SIZE = 10;
+      
+      function displayStack() {
+        var container = document.getElementById('stackDisplay');
+        container.innerHTML = '';
+        if (top === -1) {
+          container.innerHTML = '<div style="padding: 10px; color: #666;">Stack is empty</div>';
+          return;
+        }
+        for (var i = top; i >= 0; i--) {
+          var elem = document.createElement('div');
+          elem.className = 'stack-element';
+          if (i === top) {
+            elem.classList.add('top');
+            elem.textContent = stack[i] + ' (TOP)';
+          } else {
+            elem.textContent = stack[i];
+          }
+          container.appendChild(elem);
+        }
+      }
+      
+      function pushElement() {
+        var element = parseInt(document.getElementById('pushElement').value);
+        if (isNaN(element)) {
+          alert('Please enter a valid number');
+          return;
+        }
+        if (top >= MAX_SIZE - 1) {
+          document.getElementById('stackOutput').innerHTML = '<span style="color: red;"><b>Stack Overflow!</b> Cannot push. Stack is full.</span>';
+          return;
+        }
+        top++;
+        stack[top] = element;
+        var steps = '<b>Push Operation:</b><br>';
+        steps += '<span class="step-highlight">Step 1:</span> Check if stack is full (top = ' + (top-1) + ', MAX = ' + (MAX_SIZE-1) + ')<br>';
+        steps += '<span class="step-highlight">Step 2:</span> Increment top: top = ' + top + '<br>';
+        steps += '<span class="step-highlight">Step 3:</span> Insert element: stack[' + top + '] = ' + element + '<br>';
+        steps += '<b>Result:</b> Element ' + element + ' pushed successfully. Stack size: ' + (top + 1);
+        document.getElementById('stackOutput').innerHTML = steps;
+        displayStack();
+      }
+      
+      function popElement() {
+        if (top === -1) {
+          document.getElementById('stackOutput').innerHTML = '<span style="color: red;"><b>Stack Underflow!</b> Cannot pop. Stack is empty.</span>';
+          return;
+        }
+        var element = stack[top];
+        var steps = '<b>Pop Operation:</b><br>';
+        steps += '<span class="step-highlight">Step 1:</span> Check if stack is empty (top = ' + top + ')<br>';
+        steps += '<span class="step-highlight">Step 2:</span> Store top element: x = stack[' + top + '] = ' + element + '<br>';
+        steps += '<span class="step-highlight">Step 3:</span> Decrement top: top = ' + (top - 1) + '<br>';
+        steps += '<b>Result:</b> Element ' + element + ' popped successfully. Stack size: ' + top;
+        top--;
+        document.getElementById('stackOutput').innerHTML = steps;
+        displayStack();
+      }
+      
+      function peekElement() {
+        if (top === -1) {
+          document.getElementById('stackOutput').innerHTML = '<span style="color: red;"><b>Stack is empty!</b> No element to peek.</span>';
+          return;
+        }
+        var steps = '<b>Peek Operation:</b><br>';
+        steps += '<span class="step-highlight">Step 1:</span> Check if stack is empty (top = ' + top + ')<br>';
+        steps += '<span class="step-highlight">Step 2:</span> Return top element without removing<br>';
+        steps += '<b>Result:</b> Top element is ' + stack[top] + ' (at index ' + top + ')';
+        document.getElementById('stackOutput').innerHTML = steps;
+      }
+      
+      function resetStack() {
+        stack = [];
+        top = -1;
+        document.getElementById('pushElement').value = '10';
+        document.getElementById('stackOutput').innerHTML = 'Click operations to see step-by-step execution...';
+        displayStack();
+      }
+      
+      function getPrecedence(op) {
+        if (op === '+' || op === '-') return 1;
+        if (op === '*' || op === '/') return 2;
+        return 0;
+      }
+      
+      function convertInfixToPostfix() {
+        var infix = document.getElementById('infixExpr').value.trim();
+        if (!infix) {
+          alert('Please enter an infix expression');
+          return;
+        }
+        var stack = [];
+        var postfix = '';
+        var steps = '<b>Infix to Postfix Conversion:</b><br><br>';
+        steps += 'Infix Expression: ' + infix + '<br><br>';
+        
+        for (var i = 0; i < infix.length; i++) {
+          var ch = infix[i];
+          if ((ch >= 'a' && ch <= 'z') || (ch >= 'A' && ch <= 'Z') || (ch >= '0' && ch <= '9')) {
+            postfix += ch;
+            steps += '<span class="step-highlight">Step ' + (i+1) + ':</span> Character "' + ch + '" is operand → Add to postfix: "' + postfix + '"<br>';
+          } else if (ch === '(') {
+            stack.push(ch);
+            steps += '<span class="step-highlight">Step ' + (i+1) + ':</span> Character "(" → Push to stack<br>';
+          } else if (ch === ')') {
+            while (stack.length > 0 && stack[stack.length - 1] !== '(') {
+              postfix += stack.pop();
+            }
+            stack.pop();
+            steps += '<span class="step-highlight">Step ' + (i+1) + ':</span> Character ")" → Pop until "("<br>';
+          } else {
+            while (stack.length > 0 && getPrecedence(stack[stack.length - 1]) >= getPrecedence(ch)) {
+              postfix += stack.pop();
+            }
+            stack.push(ch);
+            steps += '<span class="step-highlight">Step ' + (i+1) + ':</span> Operator "' + ch + '" → Pop higher precedence, then push<br>';
+          }
+        }
+        while (stack.length > 0) {
+          postfix += stack.pop();
+        }
+        steps += '<br><b>Result:</b> Postfix Expression = "' + postfix + '"';
+        document.getElementById('conversionOutput').innerHTML = steps;
+      }
+      
+      function resetConversion() {
+        document.getElementById('infixExpr').value = 'A+B*C';
+        document.getElementById('conversionOutput').innerHTML = 'Enter infix expression and click "Convert"...';
+      }
+      
+      function evaluatePostfix() {
+        var postfix = document.getElementById('postfixExpr').value.trim();
+        if (!postfix) {
+          alert('Please enter a postfix expression');
+          return;
+        }
+        var stack = [];
+        var steps = '<b>Postfix Expression Evaluation:</b><br><br>';
+        steps += 'Postfix Expression: ' + postfix + '<br><br>';
+        
+        for (var i = 0; i < postfix.length; i++) {
+          var ch = postfix[i];
+          if (ch >= '0' && ch <= '9') {
+            stack.push(parseInt(ch));
+            steps += '<span class="step-highlight">Step ' + (i+1) + ':</span> Operand "' + ch + '" → Push to stack: [' + stack.join(', ') + ']<br>';
+          } else {
+            var b = stack.pop();
+            var a = stack.pop();
+            var result;
+            if (ch === '+') result = a + b;
+            else if (ch === '-') result = a - b;
+            else if (ch === '*') result = a * b;
+            else if (ch === '/') result = a / b;
+            stack.push(result);
+            steps += '<span class="step-highlight">Step ' + (i+1) + ':</span> Operator "' + ch + '" → Pop ' + b + ' and ' + a + ', calculate ' + a + ch + b + ' = ' + result + ', push ' + result + '<br>';
+          }
+        }
+        steps += '<br><b>Result:</b> ' + stack[0];
+        document.getElementById('evaluationOutput').innerHTML = steps;
+      }
+      
+      function resetEvaluation() {
+        document.getElementById('postfixExpr').value = '23*4+';
+        document.getElementById('evaluationOutput').innerHTML = 'Enter postfix expression and click "Evaluate"...';
+      }
+      
+      displayStack();
+    </script>
+  
+    <!-- Navigation for Module Sections -->
+    <div style="margin-top: 40px; padding: 20px; background-color: #f9f9f9; border-radius: 8px; border: 1px solid #ddd;">
+      <h3 style="color: #4a90e2; margin-bottom: 15px;">Navigate Through This Experiment:</h3>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+        <a href="aim.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px; ">Aim</a>
+        <a href="theory.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px; ">Theory</a>
+        <a href="algorithm.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px; ">Algorithm</a>
+        <a href="sim.html" style="padding: 10px 15px; background-color: #ff9800; color: white; text-decoration: none; border-radius: 4px; font-weight: bold;">Simulation</a>
+        <a href="output.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px; ">Output</a>
+        <a href="result.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px; ">Result</a>
+        <a href="practice.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px; ">Practice</a>
+      </div>
+    </div>
+
+  </main>
+  <!-- Modal Menu -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <div class="modal-header">
+        <img src="../logo.jpg" alt="Logo" class="modal-logo"/>
+        <span class="close-btn" id="closeModal">&times;</span>
+      </div>
+      <ul class="modal-menu">
+        <li><a href="../index.html">Introduction</a></li>
+        <li><a href="../objective.html">Objective</a></li>
+        <li><a href="../LOE.html">List of experiments</a></li>
+        <li><a href="../taraud.html">Target Audience</a></li>
+        <li><a href="../coal.html">Course Alignment</a></li>
+        <li><a href="../feed.html">Feedback</a></li>
+      </ul>
+    </div>
+  </div>
+  <script src="../script.js"></script>
+</body>
+</html>

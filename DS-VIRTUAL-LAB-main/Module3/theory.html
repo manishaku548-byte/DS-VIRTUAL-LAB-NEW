@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 3 Theory - Stack</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header>
+    <div class="menu-bar">
+      <div class="menu-icon" id="menuToggle">&#9776;</div>
+      <div class="logo">
+        <img src="../logo.jpg" alt="Virtual Labs Logo" />
+      </div>
+    </div>
+    <div class="orange-line"></div>
+    <h2 align="left" style="color:#4a90e2"><div class="section">Computer Science and Engineering</div></h2>
+  </header>
+  <main class="content">
+    <h1 align="center">Theory</h1>
+    
+    <h2>1. Stack - Definition</h2>
+    <p><b>Definition:</b> A Stack is a linear data structure that follows the Last In First Out (LIFO) principle. The element inserted last is the first one to be removed. It can be visualized as a stack of plates where you can only add or remove plates from the top.</p>
+    <p><b>Real-life Example:</b> A stack of books, plates in a cafeteria, undo/redo operations in text editors, function call stack in programming.</p>
+    <p><b>Operations:</b></p>
+    <ul>
+      <li><b>Push:</b> Add an element to the top - O(1)</li>
+      <li><b>Pop:</b> Remove and return the top element - O(1)</li>
+      <li><b>Peek/Top:</b> View the top element without removing - O(1)</li>
+      <li><b>isEmpty:</b> Check if stack is empty - O(1)</li>
+      <li><b>isFull:</b> Check if stack is full (for array implementation) - O(1)</li>
+    </ul>
+    <p><b>Time & Space Complexity:</b></p>
+    <ul>
+      <li>Push: O(1) - constant time</li>
+      <li>Pop: O(1) - constant time</li>
+      <li>Peek: O(1) - constant time</li>
+      <li>Space: O(n) for n elements</li>
+    </ul>
+    <p><b>Advantages:</b> Fast operations (O(1)), simple implementation, efficient memory usage, useful for recursion and expression evaluation.</p>
+    <p><b>Disadvantages:</b> Limited access (only top element), fixed size in array implementation, not suitable for random access.</p>
+    <p><b>Use Cases:</b> Expression evaluation, parenthesis matching, function calls, undo/redo operations, backtracking algorithms, syntax parsing.</p>
+    
+    <h2>2. Stack Implementation</h2>
+    
+    <h3>2.1 Array Implementation</h3>
+    <p><b>Definition:</b> Stack implemented using a fixed-size array with a top pointer/index.</p>
+    <p><b>Advantages:</b> Simple, cache-friendly, no extra memory overhead.</p>
+    <p><b>Disadvantages:</b> Fixed size, may cause stack overflow.</p>
+    
+    <h3>2.2 Linked List Implementation</h3>
+    <p><b>Definition:</b> Stack implemented using a linked list where each node contains data and a pointer to the next node.</p>
+    <p><b>Advantages:</b> Dynamic size, no overflow (unless memory exhausted), flexible.</p>
+    <p><b>Disadvantages:</b> Extra memory for pointers, slightly slower due to pointer operations.</p>
+    
+    <h2>3. Stack Applications</h2>
+    
+    <h3>3.1 Infix to Postfix Conversion</h3>
+    <p><b>Definition:</b> Converting an infix expression (operator between operands) to postfix expression (operator after operands).</p>
+    <p><b>Example:</b> Infix: A+B*C → Postfix: ABC*+</p>
+    <p><b>Algorithm:</b> Use stack to handle operator precedence and associativity.</p>
+    
+    <h3>3.2 Expression Evaluation</h3>
+    <p><b>Definition:</b> Evaluating postfix expressions using stack.</p>
+    <p><b>Example:</b> Postfix: 23*4+ → Result: 10</p>
+    <p><b>Algorithm:</b> Scan expression, push operands, pop and evaluate when operator encountered.</p>
+    
+    <h3>3.3 Parenthesis Matching</h3>
+    <p><b>Definition:</b> Checking if parentheses in an expression are balanced.</p>
+    <p><b>Example:</b> "(())" is balanced, "(()" is not balanced.</p>
+    
+    <h3>3.4 Function Call Stack</h3>
+    <p><b>Definition:</b> System uses stack to manage function calls and local variables.</p>
+    
+    <h2>4. Stack Operations in Detail</h2>
+    
+    <h3>4.1 Push Operation</h3>
+    <p><b>Steps:</b></p>
+    <ol>
+      <li>Check if stack is full (for array implementation)</li>
+      <li>If full, display "Stack Overflow"</li>
+      <li>Increment top pointer</li>
+      <li>Insert element at top position</li>
+    </ol>
+    
+    <h3>4.2 Pop Operation</h3>
+    <p><b>Steps:</b></p>
+    <ol>
+      <li>Check if stack is empty</li>
+      <li>If empty, display "Stack Underflow"</li>
+      <li>Store top element</li>
+      <li>Decrement top pointer</li>
+      <li>Return stored element</li>
+    </ol>
+    
+    <h3>4.3 Peek Operation</h3>
+    <p><b>Steps:</b></p>
+    <ol>
+      <li>Check if stack is empty</li>
+      <li>If empty, display "Stack is empty"</li>
+      <li>Return element at top position (without removing)</li>
+    </ol>
+    
+    <h2>AKTU Exam Notes</h2>
+    <ul>
+      <li><b>Stack:</b> LIFO (Last In First Out) data structure</li>
+      <li><b>Operations:</b> Push (O(1)), Pop (O(1)), Peek (O(1))</li>
+      <li><b>Implementation:</b> Array (fixed size) or Linked List (dynamic)</li>
+      <li><b>Applications:</b> Expression evaluation, parenthesis matching, function calls</li>
+      <li><b>Infix to Postfix:</b> Use stack to handle operator precedence</li>
+      <li><b>Postfix Evaluation:</b> Push operands, pop and evaluate for operators</li>
+      <li><b>Stack Overflow:</b> When trying to push in full stack</li>
+      <li><b>Stack Underflow:</b> When trying to pop from empty stack</li>
+      <li><b>Top Pointer:</b> Points to the topmost element</li>
+      <li><b>Time Complexity:</b> All operations are O(1) - constant time</li>
+    </ul>
+  
+    <!-- Navigation for Module Sections -->
+    <div style="margin-top: 40px; padding: 20px; background-color: #f9f9f9; border-radius: 8px; border: 1px solid #ddd;">
+      <h3 style="color: #4a90e2; margin-bottom: 15px;">Navigate Through This Experiment:</h3>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+        <a href="aim.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px; ">Aim</a>
+        <a href="theory.html" style="padding: 10px 15px; background-color: #007BFF; color: white; text-decoration: none; border-radius: 4px; font-weight: bold;">Theory</a>
+        <a href="algorithm.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px; ">Algorithm</a>
+        <a href="sim.html" style="padding: 10px 15px; background-color: #ff9800; color: white; text-decoration: none; border-radius: 4px; font-weight: bold;">Simulation</a>
+        <a href="output.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px; ">Output</a>
+        <a href="result.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px; ">Result</a>
+        <a href="practice.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px; ">Practice</a>
+      </div>
+    </div>
+
+  </main>
+  <!-- Modal Menu -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <div class="modal-header">
+        <img src="../logo.jpg" alt="Logo" class="modal-logo"/>
+        <span class="close-btn" id="closeModal">&times;</span>
+      </div>
+      <ul class="modal-menu">
+        <li><a href="../index.html">Introduction</a></li>
+        <li><a href="../objective.html">Objective</a></li>
+        <li><a href="../LOE.html">List of experiments</a></li>
+        <li><a href="../taraud.html">Target Audience</a></li>
+        <li><a href="../coal.html">Course Alignment</a></li>
+        <li><a href="../feed.html">Feedback</a></li>
+      </ul>
+    </div>
+  </div>
+  <script src="../script.js"></script>
+</body>
+</html>

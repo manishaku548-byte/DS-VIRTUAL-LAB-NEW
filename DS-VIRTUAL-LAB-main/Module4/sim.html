@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 4 Simulation - Linked List</title>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .sim-box { border: 1px solid #ccc; padding: 16px; margin: 16px 0; border-radius: 8px; background-color: #f9f9f9; }
+    .sim-controls { margin-bottom: 12px; }
+    .sim-controls label { margin-right: 10px; font-weight: 500; }
+    .sim-controls input { padding: 5px; margin: 0 5px; width: 80px; }
+    .sim-controls button { padding: 8px 16px; background-color: #007BFF; color: white; border: none; border-radius: 4px; cursor: pointer; margin-left: 10px; }
+    .sim-controls button:hover { background-color: #0056b3; }
+    .sim-output { font-family: monospace; background: white; padding: 12px; border-radius: 4px; border: 1px solid #ddd; min-height: 50px; }
+    .linked-list-display { display: flex; align-items: center; margin: 15px 0; flex-wrap: wrap; }
+    .node { display: flex; align-items: center; margin: 0 5px; }
+    .node-box { padding: 10px 15px; background-color: #e7f3ff; border: 2px solid #007BFF; border-radius: 4px; font-weight: bold; }
+    .node-box.head { background-color: #ffeb3b; border-color: #ff9800; }
+    .arrow { margin: 0 5px; font-size: 20px; color: #007BFF; }
+    .step-highlight { background-color: lightyellow; padding: 2px 4px; }
+    .complexity-box { margin-top: 15px; padding: 10px; background-color: #e7f3ff; border-left: 4px solid #007BFF; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="menu-bar">
+      <div class="menu-icon" id="menuToggle">&#9776;</div>
+      <div class="logo">
+        <img src="../logo.jpg" alt="Virtual Labs Logo" />
+      </div>
+    </div>
+    <div class="orange-line"></div>
+    <h2 align="left" style="color:#4a90e2"><div class="section">Computer Science and Engineering</div></h2>
+  </header>
+  <main class="content">
+    <h1 align="center">Simulation: Linked List Operations</h1>
+    
+    <div class="sim-box">
+      <h3>Simulation: Singly Linked List Operations</h3>
+      <div class="sim-controls">
+        <label>Element: <input type="number" id="llElement" value="10" style="width: 80px;"></label>
+        <button onclick="insertAtBeginning()">Insert at Beginning</button>
+        <button onclick="deleteFromBeginning()">Delete from Beginning</button>
+        <button onclick="traverseList()">Traverse</button>
+        <button onclick="resetLinkedList()">Reset</button>
+      </div>
+      <div id="linkedListDisplay" class="linked-list-display">
+        <div style="padding: 10px; color: #666;">List is empty</div>
+      </div>
+      <div class="sim-output" id="llOutput">Click operations to see step-by-step execution...</div>
+      <div class="complexity-box">
+        <strong>Time Complexity:</strong> Insert at beginning O(1), Delete at beginning O(1), Traverse O(n)<br>
+        <strong>Space Complexity:</strong> O(n) for n nodes
+      </div>
+    </div>
+    
+    <script>
+      var linkedList = [];
+      
+      function displayLinkedList() {
+        var container = document.getElementById('linkedListDisplay');
+        container.innerHTML = '';
+        if (linkedList.length === 0) {
+          container.innerHTML = '<div style="padding: 10px; color: #666;">List is empty</div>';
+          return;
+        }
+        for (var i = 0; i < linkedList.length; i++) {
+          var nodeDiv = document.createElement('div');
+          nodeDiv.className = 'node';
+          var nodeBox = document.createElement('div');
+          nodeBox.className = 'node-box';
+          if (i === 0) {
+            nodeBox.classList.add('head');
+            nodeBox.textContent = linkedList[i] + ' (HEAD)';
+          } else {
+            nodeBox.textContent = linkedList[i];
+          }
+          nodeDiv.appendChild(nodeBox);
+          if (i < linkedList.length - 1) {
+            var arrow = document.createElement('span');
+            arrow.className = 'arrow';
+            arrow.textContent = '→';
+            nodeDiv.appendChild(arrow);
+          } else {
+            var nullArrow = document.createElement('span');
+            nullArrow.className = 'arrow';
+            nullArrow.textContent = '→ NULL';
+            nodeDiv.appendChild(nullArrow);
+          }
+          container.appendChild(nodeDiv);
+        }
+      }
+      
+      function insertAtBeginning() {
+        var element = parseInt(document.getElementById('llElement').value);
+        if (isNaN(element)) {
+          alert('Please enter a valid number');
+          return;
+        }
+        linkedList.unshift(element);
+        var steps = '<b>Insert at Beginning:</b><br>';
+        steps += '<span class="step-highlight">Step 1:</span> Create new node with data ' + element + '<br>';
+        steps += '<span class="step-highlight">Step 2:</span> Set newNode->next = head<br>';
+        steps += '<span class="step-highlight">Step 3:</span> Set head = newNode<br>';
+        steps += '<b>Result:</b> Element ' + element + ' inserted at beginning. List size: ' + linkedList.length;
+        document.getElementById('llOutput').innerHTML = steps;
+        displayLinkedList();
+      }
+      
+      function deleteFromBeginning() {
+        if (linkedList.length === 0) {
+          document.getElementById('llOutput').innerHTML = '<span style="color: red;"><b>List is empty!</b> Cannot delete.</span>';
+          return;
+        }
+        var element = linkedList.shift();
+        var steps = '<b>Delete from Beginning:</b><br>';
+        steps += '<span class="step-highlight">Step 1:</span> Check if list is empty<br>';
+        steps += '<span class="step-highlight">Step 2:</span> Store head node: temp = head<br>';
+        steps += '<span class="step-highlight">Step 3:</span> Set head = head->next<br>';
+        steps += '<span class="step-highlight">Step 4:</span> Free temp node<br>';
+        steps += '<b>Result:</b> Element ' + element + ' deleted. List size: ' + linkedList.length;
+        document.getElementById('llOutput').innerHTML = steps;
+        displayLinkedList();
+      }
+      
+      function traverseList() {
+        if (linkedList.length === 0) {
+          document.getElementById('llOutput').innerHTML = '<span style="color: red;">List is empty</span>';
+          return;
+        }
+        var steps = '<b>Traverse Linked List:</b><br><br>';
+        steps += '<span class="step-highlight">Step 1:</span> Initialize current = head<br>';
+        var traversal = [];
+        for (var i = 0; i < linkedList.length; i++) {
+          traversal.push(linkedList[i]);
+          steps += '<span class="step-highlight">Step ' + (i+2) + ':</span> Visit node ' + linkedList[i] + ', move to next<br>';
+        }
+        steps += '<br><b>Traversal Result:</b> ' + traversal.join(' → ') + ' → NULL';
+        document.getElementById('llOutput').innerHTML = steps;
+      }
+      
+      function resetLinkedList() {
+        linkedList = [];
+        document.getElementById('llElement').value = '10';
+        document.getElementById('llOutput').innerHTML = 'Click operations to see step-by-step execution...';
+        displayLinkedList();
+      }
+      
+      displayLinkedList();
+    </script>
+  
+    <!-- Navigation for Module Sections -->
+    <div style="margin-top: 40px; padding: 20px; background-color: #f9f9f9; border-radius: 8px; border: 1px solid #ddd;">
+      <h3 style="color: #4a90e2; margin-bottom: 15px;">Navigate Through This Experiment:</h3>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+        <a href="aim.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px; ">Aim</a>
+        <a href="theory.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px; ">Theory</a>
+        <a href="algorithm.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px; ">Algorithm</a>
+        <a href="sim.html" style="padding: 10px 15px; background-color: #ff9800; color: white; text-decoration: none; border-radius: 4px; font-weight: bold;">Simulation</a>
+        <a href="output.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px; ">Output</a>
+        <a href="result.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px; ">Result</a>
+        <a href="practice.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px; ">Practice</a>
+      </div>
+    </div>
+
+  </main>
+  <!-- Modal Menu -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <div class="modal-header">
+        <img src="../logo.jpg" alt="Logo" class="modal-logo"/>
+        <span class="close-btn" id="closeModal">&times;</span>
+      </div>
+      <ul class="modal-menu">
+        <li><a href="../index.html">Introduction</a></li>
+        <li><a href="../objective.html">Objective</a></li>
+        <li><a href="../LOE.html">List of experiments</a></li>
+        <li><a href="../taraud.html">Target Audience</a></li>
+        <li><a href="../coal.html">Course Alignment</a></li>
+        <li><a href="../feed.html">Feedback</a></li>
+      </ul>
+    </div>
+  </div>
+  <script src="../script.js"></script>
+</body>
+</html>

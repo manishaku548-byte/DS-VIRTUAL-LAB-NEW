@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 5 Simulation - Trees</title>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .sim-box { border: 1px solid #ccc; padding: 16px; margin: 16px 0; border-radius: 8px; background-color: #f9f9f9; }
+    .sim-controls { margin-bottom: 12px; }
+    .sim-controls label { margin-right: 10px; font-weight: 500; }
+    .sim-controls input { padding: 5px; margin: 0 5px; width: 200px; }
+    .sim-controls button { padding: 8px 16px; background-color: #007BFF; color: white; border: none; border-radius: 4px; cursor: pointer; margin-left: 10px; }
+    .sim-controls button:hover { background-color: #0056b3; }
+    .sim-output { font-family: monospace; background: white; padding: 12px; border-radius: 4px; border: 1px solid #ddd; min-height: 50px; }
+    .step-highlight { background-color: lightyellow; padding: 2px 4px; }
+    .complexity-box { margin-top: 15px; padding: 10px; background-color: #e7f3ff; border-left: 4px solid #007BFF; }
+    .tree-container { margin: 20px 0; padding: 20px; background: white; border-radius: 8px; border: 1px solid #ddd; }
+    .tree-visual { text-align: center; font-family: monospace; font-size: 14px; line-height: 2; }
+    .tree-node { display: inline-block; padding: 8px 12px; margin: 5px; border: 2px solid #333; border-radius: 50%; background-color: #fff; min-width: 40px; font-weight: bold; }
+    .tree-node.visited { background-color: #90EE90; border-color: #006400; }
+    .tree-node.current { background-color: #FFD700; border-color: #FF8C00; animation: pulse 1s infinite; }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+    .tree-line { color: #666; }
+    .traversal-result { margin-top: 15px; padding: 10px; background-color: #f0f0f0; border-radius: 4px; font-size: 16px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="menu-bar">
+      <div class="menu-icon" id="menuToggle">&#9776;</div>
+      <div class="logo">
+        <img src="../logo.jpg" alt="Virtual Labs Logo" />
+      </div>
+    </div>
+    <div class="orange-line"></div>
+    <h2 align="left" style="color:#4a90e2"><div class="section">Computer Science and Engineering</div></h2>
+  </header>
+  <main class="content">
+    <h1 align="center">Simulation: Tree Traversals</h1>
+    <p>Tree traversal simulations demonstrate Inorder, Preorder, and Postorder traversals with visual step-by-step execution.</p>
+  
+    <div class="sim-box">
+      <h3>Binary Tree Traversal Simulation</h3>
+      <p>Enter tree values in level-order (left to right, top to bottom). Use format: root,left,right,left-left,left-right,right-left,right-right</p>
+      <div class="sim-controls">
+        <label>Tree Values (comma-separated): 
+          <input type="text" id="treeInput" value="1,2,3,4,5,6,7" style="width: 250px;">
+        </label>
+        <button onclick="buildTree()">Build Tree</button>
+        <button onclick="resetTree()">Reset</button>
+      </div>
+      
+      <div class="tree-container" id="treeVisualization">
+        <p>Click "Build Tree" to visualize the tree structure</p>
+      </div>
+      
+      <div class="sim-controls" style="margin-top: 20px;">
+        <button onclick="runInorder()">Inorder Traversal</button>
+        <button onclick="runPreorder()">Preorder Traversal</button>
+        <button onclick="runPostorder()">Postorder Traversal</button>
+        <button onclick="resetTraversal()">Reset Traversal</button>
+      </div>
+      
+      <div class="sim-output" id="traversalOutput">Select a traversal method to see step-by-step execution...</div>
+      <div class="traversal-result" id="traversalResult"></div>
+      
+      <div class="complexity-box">
+        <strong>Time Complexity:</strong> O(n) - Each node is visited exactly once<br>
+        <strong>Space Complexity:</strong> O(h) - Height of tree (recursion stack)<br>
+        <strong>Inorder:</strong> Left → Root → Right (gives sorted order for BST)<br>
+        <strong>Preorder:</strong> Root → Left → Right (useful for copying tree)<br>
+        <strong>Postorder:</strong> Left → Right → Root (useful for deleting tree)
+      </div>
+    </div>
+    
+    <script>
+      let tree = null;
+      let traversalSteps = [];
+      let currentStep = 0;
+      
+      function TreeNode(val) {
+        this.val = val;
+        this.left = null;
+        this.right = null;
+      }
+      
+      function buildTree() {
+        const input = document.getElementById('treeInput').value;
+        const values = input.split(',').map(v => v.trim()).filter(v => v !== '');
+        
+        if (values.length === 0) {
+          alert('Please enter at least one value');
+          return;
+        }
+        
+        // Build tree from level-order array
+        tree = buildTreeFromArray(values);
+        visualizeTree();
+        resetTraversal();
+      }
+      
+      function buildTreeFromArray(arr) {
+        if (arr.length === 0) return null;
+        
+        const root = new TreeNode(arr[0]);
+        const queue = [root];
+        let i = 1;
+        
+        while (queue.length > 0 && i < arr.length) {
+          const node = queue.shift();
+          
+          if (i < arr.length && arr[i] !== '') {
+            node.left = new TreeNode(arr[i]);
+            queue.push(node.left);
+          }
+          i++;
+          
+          if (i < arr.length && arr[i] !== '') {
+            node.right = new TreeNode(arr[i]);
+            queue.push(node.right);
+          }
+          i++;
+        }
+        
+        return root;
+      }
+      
+      function visualizeTree() {
+        const container = document.getElementById('treeVisualization');
+        if (!tree) {
+          container.innerHTML = '<p>No tree to display</p>';
+          return;
+        }
+        
+        const levels = getTreeLevels(tree);
+        let html = '<div class="tree-visual">';
+        
+        levels.forEach((level, levelIdx) => {
+          level.forEach((node, nodeIdx) => {
+            if (node) {
+              html += `<span class="tree-node" id="node-${node.val}">${node.val}</span>`;
+            } else {
+              html += '<span class="tree-node" style="visibility: hidden;">-</span>';
+            }
+            if (nodeIdx < level.length - 1) html += '&nbsp;&nbsp;&nbsp;';
+          });
+          if (levelIdx < levels.length - 1) html += '<br><br>';
+        });
+        
+        html += '</div>';
+        container.innerHTML = html;
+      }
+      
+      function getTreeLevels(root) {
+        const levels = [];
+        if (!root) return levels;
+        
+        const queue = [{ node: root, level: 0 }];
+        
+        while (queue.length > 0) {
+          const { node, level } = queue.shift();
+          
+          if (!levels[level]) levels[level] = [];
+          levels[level].push(node);
+          
+          if (node.left) queue.push({ node: node.left, level: level + 1 });
+          if (node.right) queue.push({ node: node.right, level: level + 1 });
+        }
+        
+        return levels;
+      }
+      
+      function runInorder() {
+        if (!tree) {
+          alert('Please build a tree first');
+          return;
+        }
+        traversalSteps = [];
+        inorderTraversal(tree, []);
+        displayTraversal('Inorder', traversalSteps);
+      }
+      
+      function inorderTraversal(node, path) {
+        if (!node) return;
+        
+        traversalSteps.push({
+          node: node.val,
+          action: 'Visit left subtree',
+          path: [...path]
+        });
+        inorderTraversal(node.left, [...path, node.val]);
+        
+        traversalSteps.push({
+          node: node.val,
+          action: 'Process node',
+          path: [...path, node.val]
+        });
+        
+        traversalSteps.push({
+          node: node.val,
+          action: 'Visit right subtree',
+          path: [...path]
+        });
+        inorderTraversal(node.right, [...path, node.val]);
+      }
+      
+      function runPreorder() {
+        if (!tree) {
+          alert('Please build a tree first');
+          return;
+        }
+        traversalSteps = [];
+        preorderTraversal(tree, []);
+        displayTraversal('Preorder', traversalSteps);
+      }
+      
+      function preorderTraversal(node, path) {
+        if (!node) return;
+        
+        traversalSteps.push({
+          node: node.val,
+          action: 'Process node',
+          path: [...path, node.val]
+        });
+        
+        traversalSteps.push({
+          node: node.val,
+          action: 'Visit left subtree',
+          path: [...path]
+        });
+        preorderTraversal(node.left, [...path, node.val]);
+        
+        traversalSteps.push({
+          node: node.val,
+          action: 'Visit right subtree',
+          path: [...path]
+        });
+        preorderTraversal(node.right, [...path, node.val]);
+      }
+      
+      function runPostorder() {
+        if (!tree) {
+          alert('Please build a tree first');
+          return;
+        }
+        traversalSteps = [];
+        postorderTraversal(tree, []);
+        displayTraversal('Postorder', traversalSteps);
+      }
+      
+      function postorderTraversal(node, path) {
+        if (!node) return;
+        
+        traversalSteps.push({
+          node: node.val,
+          action: 'Visit left subtree',
+          path: [...path]
+        });
+        postorderTraversal(node.left, [...path, node.val]);
+        
+        traversalSteps.push({
+          node: node.val,
+          action: 'Visit right subtree',
+          path: [...path]
+        });
+        postorderTraversal(node.right, [...path, node.val]);
+        
+        traversalSteps.push({
+          node: node.val,
+          action: 'Process node',
+          path: [...path, node.val]
+        });
+      }
+      
+      function displayTraversal(type, steps) {
+        const output = document.getElementById('traversalOutput');
+        const result = document.getElementById('traversalResult');
+        
+        // Filter only "Process node" steps for result
+        const resultOrder = steps.filter(s => s.action === 'Process node').map(s => s.node);
+        
+        let html = `<b>${type} Traversal - Step-by-step execution:</b><br><br>`;
+        let stepNum = 1;
+        
+        steps.forEach((step, idx) => {
+          if (step.action === 'Process node') {
+            html += `<span class="step-highlight">Step ${stepNum}:</span> Process node ${step.node} → Add to result<br>`;
+            stepNum++;
+          } else {
+            html += `&nbsp;&nbsp;&nbsp;${step.action} of node ${step.node}<br>`;
+          }
+        });
+        
+        output.innerHTML = html;
+        result.innerHTML = `<strong>${type} Traversal Result:</strong> [${resultOrder.join(', ')}]`;
+        
+        // Highlight nodes in order
+        highlightTraversal(resultOrder);
+      }
+      
+      function highlightTraversal(order) {
+        // Reset all nodes
+        document.querySelectorAll('.tree-node').forEach(node => {
+          node.classList.remove('visited', 'current');
+        });
+        
+        // Animate traversal
+        order.forEach((val, idx) => {
+          setTimeout(() => {
+            const nodeEl = document.getElementById(`node-${val}`);
+            if (nodeEl) {
+              nodeEl.classList.add('visited');
+              nodeEl.classList.add('current');
+              setTimeout(() => {
+                nodeEl.classList.remove('current');
+              }, 500);
+            }
+          }, idx * 800);
+        });
+      }
+      
+      function resetTree() {
+        document.getElementById('treeInput').value = '1,2,3,4,5,6,7';
+        tree = null;
+        document.getElementById('treeVisualization').innerHTML = '<p>Click "Build Tree" to visualize the tree structure</p>';
+        resetTraversal();
+      }
+      
+      function resetTraversal() {
+        document.getElementById('traversalOutput').innerHTML = 'Select a traversal method to see step-by-step execution...';
+        document.getElementById('traversalResult').innerHTML = '';
+        document.querySelectorAll('.tree-node').forEach(node => {
+          node.classList.remove('visited', 'current');
+        });
+        traversalSteps = [];
+        currentStep = 0;
+      }
+      
+      // Initialize with default tree
+      window.onload = function() {
+        buildTree();
+      };
+    </script>
+    
+    <!-- Navigation for Module Sections -->
+    <div style="margin-top: 40px; padding: 20px; background-color: #f9f9f9; border-radius: 8px; border: 1px solid #ddd;">
+      <h3 style="color: #4a90e2; margin-bottom: 15px;">Navigate Through This Experiment:</h3>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+        <a href="aim.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px; ">Aim</a>
+        <a href="theory.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px; ">Theory</a>
+        <a href="algorithm.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px; ">Algorithm</a>
+        <a href="sim.html" style="padding: 10px 15px; background-color: #ff9800; color: white; text-decoration: none; border-radius: 4px; font-weight: bold;">Simulation</a>
+        <a href="output.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px; ">Output</a>
+        <a href="result.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px; ">Result</a>
+        <a href="practice.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px; ">Practice</a>
+      </div>
+    </div>
+
+  </main>
+  <!-- Modal Menu -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <div class="modal-header">
+        <img src="../logo.jpg" alt="Logo" class="modal-logo"/>
+        <span class="close-btn" id="closeModal">&times;</span>
+      </div>
+      <ul class="modal-menu">
+        <li><a href="../index.html">Introduction</a></li>
+        <li><a href="../objective.html">Objective</a></li>
+        <li><a href="../LOE.html">List of experiments</a></li>
+        <li><a href="../taraud.html">Target Audience</a></li>
+        <li><a href="../coal.html">Course Alignment</a></li>
+        <li><a href="../feed.html">Feedback</a></li>
+      </ul>
+    </div>
+  </div>
+  <script src="../script.js"></script>
+</body>
+</html>

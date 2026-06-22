@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 1 Output - Introduction to Data Structures</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header>
+    <div class="menu-bar">
+      <div class="menu-icon" id="menuToggle">&#9776;</div>
+      <div class="logo">
+        <img src="../logo.jpg" alt="Virtual Labs Logo" />
+      </div>
+    </div>
+    <div class="orange-line"></div>
+    <h2 align="left" style="color:#4a90e2"><div class="section">Computer Science and Engineering</div></h2>
+  </header>
+  <main class="content">
+    <h1 align="center">Output</h1>
+    
+    <h2>Simulation 1: Sum of First N Numbers</h2>
+    <p>When you run the simulation with n = 5, you will observe:</p>
+    <ul>
+      <li>Step-by-step addition: 0+1=1, 1+2=3, 3+3=6, 6+4=10, 10+5=15</li>
+      <li>Final result: 15</li>
+      <li>The loop executes exactly 5 times, demonstrating O(n) time complexity</li>
+      <li>Only constant space is used (sum variable), showing O(1) space complexity</li>
+    </ul>
+    
+    <h2>Simulation 2: Find Maximum Element</h2>
+    <p>For array [5, 12, 8, 3, 15, 7], the output shows:</p>
+    <ul>
+      <li>Initial max = 5 (first element)</li>
+      <li>Comparison at each step: 12 > 5 (update), 8 < 12 (no change), etc.</li>
+      <li>Final maximum: 15</li>
+      <li>Total comparisons: 5 (n-1), demonstrating O(n) time complexity</li>
+    </ul>
+    
+    <h2>Simulation 3: Linear Search</h2>
+    <p>For searching element 8 in array [10, 5, 8, 3, 12, 7]:</p>
+    <ul>
+      <li>Step 0: Check 10 ≠ 8, continue</li>
+      <li>Step 1: Check 5 ≠ 8, continue</li>
+      <li>Step 2: Check 8 = 8 ✓ MATCH FOUND!</li>
+      <li>Result: Element found at index 2</li>
+      <li>Comparisons: 3 (best case could be 1, worst case could be 6)</li>
+    </ul>
+    
+    <h2>Key Observations</h2>
+    <ul>
+      <li>Time complexity directly relates to the number of operations performed</li>
+      <li>As input size increases, the number of steps increases proportionally for O(n) algorithms</li>
+      <li>Space complexity remains constant (O(1)) when only a few variables are used</li>
+      <li>Understanding these outputs helps in choosing the right algorithm for a problem</li>
+    </ul>
+    
+    <!-- Navigation for Module Sections -->
+    <div style="margin-top: 40px; padding: 20px; background-color: #f9f9f9; border-radius: 8px; border: 1px solid #ddd;">
+      <h3 style="color: #4a90e2; margin-bottom: 15px;">Navigate Through This Experiment:</h3>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+        <a href="aim.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px;">Aim</a>
+        <a href="theory.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px;">Theory</a>
+        <a href="algorithm.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px;">Algorithm</a>
+        <a href="sim.html" style="padding: 10px 15px; background-color: #ff9800; color: white; text-decoration: none; border-radius: 4px; font-weight: bold;">Simulation</a>
+        <a href="output.html" style="padding: 10px 15px; background-color: #007BFF; color: white; text-decoration: none; border-radius: 4px; font-weight: bold;">Output</a>
+        <a href="result.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px;">Result</a>
+        <a href="practice.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px;">Practice</a>
+      </div>
+    </div>
+  </main>
+  <!-- Modal Menu -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <div class="modal-header">
+        <img src="../logo.jpg" alt="Logo" class="modal-logo"/>
+        <span class="close-btn" id="closeModal">&times;</span>
+      </div>
+      <ul class="modal-menu">
+        <li><a href="../index.html">Introduction</a></li>
+        <li><a href="../objective.html">Objective</a></li>
+        <li><a href="../LOE.html">List of experiments</a></li>
+        <li><a href="../taraud.html">Target Audience</a></li>
+        <li><a href="../coal.html">Course Alignment</a></li>
+        <li><a href="../feed.html">Feedback</a></li>
+      </ul>
+    </div>
+  </div>
+  <script src="../script.js"></script>
+</body>
+</html>

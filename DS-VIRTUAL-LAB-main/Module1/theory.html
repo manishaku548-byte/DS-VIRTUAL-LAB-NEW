@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 1 Theory - Introduction to Data Structures</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header>
+    <div class="menu-bar">
+      <div class="menu-icon" id="menuToggle">&#9776;</div>
+      <div class="logo">
+        <img src="../logo.jpg" alt="Virtual Labs Logo" />
+      </div>
+    </div>
+    <div class="orange-line"></div>
+    <h2 align="left" style="color:#4a90e2"><div class="section">Computer Science and Engineering</div></h2>
+  </header>
+  <main class="content">
+    <h1 align="center">Theory</h1>
+    
+    <h2>1. Data & Information</h2>
+    <p><b>Definition:</b> Data refers to raw facts, figures, or symbols that have no meaning by themselves. Information is processed, organized, and meaningful data that provides context and helps in decision-making.</p>
+    <p><b>Real-life Example:</b> Consider student marks in an exam: 85, 92, 78, 95 are raw data. When we calculate the average (87.5) or determine who scored highest, we convert data into meaningful information.</p>
+    <p><b>Operations:</b> Data collection, storage, processing, and retrieval.</p>
+    <p><b>Time & Space Complexity:</b> Depends on the operation performed. Simple storage: O(1), Searching: O(n), Sorting: O(n log n).</p>
+    <p><b>Advantages:</b> Foundation for all computing systems, enables decision-making.</p>
+    <p><b>Disadvantages:</b> Raw data without processing is useless, requires storage space.</p>
+    <p><b>Use Cases:</b> Database systems, file systems, data analytics, information systems.</p>
+    
+    <h2>2. Abstract Data Types (ADT)</h2>
+    <p><b>Definition:</b> An Abstract Data Type (ADT) is a mathematical model for data types. It defines the type of data stored, the operations that can be performed on the data, and the types of parameters of these operations, without specifying how these operations are implemented.</p>
+    <p><b>Real-life Example:</b> A stack of plates in a cafeteria. You can only add (push) a plate to the top or remove (pop) from the top. The behavior is defined (LIFO - Last In First Out), but how plates are physically stored doesn't matter.</p>
+    <p><b>Operations:</b> The operations depend on the ADT. For example, Stack has: push(), pop(), peek(), isEmpty().</p>
+    <p><b>Time & Space Complexity:</b> Varies by ADT and operation. Stack operations: O(1) for push/pop.</p>
+    <p><b>Advantages:</b> Encapsulation of data and operations, implementation independence, easier to understand and use.</p>
+    <p><b>Disadvantages:</b> May have performance overhead, requires understanding of abstraction.</p>
+    <p><b>Use Cases:</b> Software design, algorithm design, system programming, application development.</p>
+    
+    <h2>3. Time & Space Complexity</h2>
+    <p><b>Definition:</b> Time complexity measures the amount of time an algorithm takes to run as a function of the input size. Space complexity measures the amount of memory space required by an algorithm as a function of the input size.</p>
+    <p><b>Real-life Example:</b> Searching for a book in a library. Time complexity: If books are unsorted, you might check all n books (O(n)). If sorted, you use binary search (O(log n)). Space complexity: You need space to store the book locations (O(n)).</p>
+    <p><b>Operations:</b> Analysis of algorithms, comparison of different approaches, optimization.</p>
+    <p><b>Algorithm Analysis Steps:</b></p>
+    <ol>
+      <li>Identify the basic operations</li>
+      <li>Count how many times each operation executes</li>
+      <li>Express the count as a function of input size</li>
+      <li>Use asymptotic notation to simplify</li>
+    </ol>
+    <p><b>Time & Space Complexity Examples:</b></p>
+    <ul>
+      <li>Constant: O(1) - Accessing array element</li>
+      <li>Linear: O(n) - Traversing an array</li>
+      <li>Logarithmic: O(log n) - Binary search</li>
+      <li>Quadratic: O(n²) - Nested loops</li>
+      <li>Exponential: O(2ⁿ) - Recursive Fibonacci</li>
+    </ul>
+    <p><b>Advantages:</b> Helps choose the best algorithm, predicts performance, essential for optimization.</p>
+    <p><b>Disadvantages:</b> Asymptotic analysis may not reflect real-world performance, ignores constants.</p>
+    <p><b>Use Cases:</b> Algorithm design, system optimization, performance-critical applications, competitive programming.</p>
+    
+    <h2>4. Asymptotic Notations</h2>
+    <p><b>Definition:</b> Asymptotic notations are mathematical tools used to describe the limiting behavior of functions when the argument tends towards infinity. They help analyze algorithm efficiency.</p>
+    
+    <h3>Big-O Notation (O) - Upper Bound</h3>
+    <p><b>Definition:</b> Big-O describes the worst-case scenario. It provides an upper bound on the growth rate of a function.</p>
+    <p><b>Mathematical Definition:</b> f(n) = O(g(n)) if there exist positive constants c and n₀ such that f(n) ≤ c·g(n) for all n ≥ n₀.</p>
+    <p><b>Real-life Example:</b> If an algorithm takes at most 3n + 5 operations, we say it's O(n). Even if it's faster sometimes, we care about the worst case.</p>
+    <p><b>Common Complexities:</b> O(1), O(log n), O(n), O(n log n), O(n²), O(n³), O(2ⁿ)</p>
+    
+    <h3>Big-Ω Notation (Omega) - Lower Bound</h3>
+    <p><b>Definition:</b> Big-Ω describes the best-case scenario. It provides a lower bound on the growth rate.</p>
+    <p><b>Mathematical Definition:</b> f(n) = Ω(g(n)) if there exist positive constants c and n₀ such that f(n) ≥ c·g(n) for all n ≥ n₀.</p>
+    <p><b>Real-life Example:</b> Even in the best case, searching an unsorted array requires checking at least one element, so it's Ω(1). But worst case is O(n).</p>
+    
+    <h3>Big-Θ Notation (Theta) - Tight Bound</h3>
+    <p><b>Definition:</b> Big-Θ describes when upper and lower bounds are the same. It provides a tight bound.</p>
+    <p><b>Mathematical Definition:</b> f(n) = Θ(g(n)) if f(n) = O(g(n)) and f(n) = Ω(g(n)).</p>
+    <p><b>Real-life Example:</b> If an algorithm always takes exactly n steps (best, average, and worst case), it's Θ(n).</p>
+    
+    <h2>AKTU Exam Notes</h2>
+    <ul>
+      <li><b>Data vs Information:</b> Data is raw; Information is processed and meaningful.</li>
+      <li><b>ADT:</b> Defines what operations can be performed, not how they're implemented.</li>
+      <li><b>Time Complexity:</b> Measures execution time as a function of input size.</li>
+      <li><b>Space Complexity:</b> Measures memory usage as a function of input size.</li>
+      <li><b>Big-O (O):</b> Worst-case, upper bound - "at most"</li>
+      <li><b>Big-Ω (Ω):</b> Best-case, lower bound - "at least"</li>
+      <li><b>Big-Θ (Θ):</b> Average/tight bound - "exactly" (when O and Ω match)</li>
+      <li><b>Common Complexities:</b> O(1) < O(log n) < O(n) < O(n log n) < O(n²) < O(2ⁿ)</li>
+      <li><b>Remember:</b> Constants and lower-order terms are ignored in asymptotic notation.</li>
+    </ul>
+    
+    <!-- Navigation for Module Sections -->
+    <div style="margin-top: 40px; padding: 20px; background-color: #f9f9f9; border-radius: 8px; border: 1px solid #ddd;">
+      <h3 style="color: #4a90e2; margin-bottom: 15px;">Navigate Through This Experiment:</h3>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+        <a href="aim.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px;">Aim</a>
+        <a href="theory.html" style="padding: 10px 15px; background-color: #007BFF; color: white; text-decoration: none; border-radius: 4px; font-weight: bold;">Theory</a>
+        <a href="algorithm.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px;">Algorithm</a>
+        <a href="sim.html" style="padding: 10px 15px; background-color: #ff9800; color: white; text-decoration: none; border-radius: 4px; font-weight: bold;">Simulation</a>
+        <a href="output.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px;">Output</a>
+        <a href="result.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px;">Result</a>
+        <a href="practice.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px;">Practice</a>
+      </div>
+    </div>
+  </main>
+  <!-- Modal Menu -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <div class="modal-header">
+        <img src="../logo.jpg" alt="Logo" class="modal-logo"/>
+        <span class="close-btn" id="closeModal">&times;</span>
+      </div>
+      <ul class="modal-menu">
+        <li><a href="../index.html">Introduction</a></li>
+        <li><a href="../objective.html">Objective</a></li>
+        <li><a href="../LOE.html">List of experiments</a></li>
+        <li><a href="../taraud.html">Target Audience</a></li>
+        <li><a href="../coal.html">Course Alignment</a></li>
+        <li><a href="../feed.html">Feedback</a></li>
+      </ul>
+    </div>
+  </div>
+  <script src="../script.js"></script>
+</body>
+</html>

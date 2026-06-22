@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 6 Theory - Graph</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header>
+    <div class="menu-bar">
+      <div class="menu-icon" id="menuToggle">&#9776;</div>
+      <div class="logo">
+        <img src="../logo.jpg" alt="Virtual Labs Logo" />
+      </div>
+    </div>
+    <div class="orange-line"></div>
+    <h2 align="left" style="color:#4a90e2"><div class="section">Computer Science and Engineering</div></h2>
+  </header>
+  <main class="content">
+    <h1 align="center">Theory</h1>
+    
+    <h2>1. Graph - Definition</h2>
+    <p><b>Definition:</b> A Graph is a collection of vertices (nodes) and edges connecting them. G = (V, E) where V is set of vertices and E is set of edges.</p>
+    <p><b>Real-life Example:</b> Social networks, road networks, web pages, computer networks.</p>
+    <p><b>Types:</b> Directed/Undirected, Weighted/Unweighted</p>
+    
+    <h2>2. Graph Representation</h2>
+    
+    <h3>2.1 Adjacency Matrix</h3>
+    <p>2D array where matrix[i][j] = 1 if edge exists, else 0. Space: O(V²), Check edge: O(1)</p>
+    
+    <h3>2.2 Adjacency List</h3>
+    <p>Array of lists, each list contains neighbors. Space: O(V+E), Check edge: O(V)</p>
+    
+    <h2>3. Graph Traversals</h2>
+    
+    <h3>3.1 BFS (Breadth First Search)</h3>
+    <p>Level-order traversal using queue. Time: O(V+E), Space: O(V)</p>
+    
+    <h3>3.2 DFS (Depth First Search)</h3>
+    <p>Depth-first traversal using stack/recursion. Time: O(V+E), Space: O(V)</p>
+    
+    <h2>AKTU Exam Notes</h2>
+    <ul>
+      <li><b>Graph:</b> Collection of vertices and edges</li>
+      <li><b>Adjacency Matrix:</b> O(V²) space, O(1) edge check</li>
+      <li><b>Adjacency List:</b> O(V+E) space, O(V) edge check</li>
+      <li><b>BFS:</b> Queue-based, level-order, O(V+E)</li>
+      <li><b>DFS:</b> Stack-based, depth-first, O(V+E)</li>
+    </ul>
+  
+    <!-- Navigation for Module Sections -->
+    <div style="margin-top: 40px; padding: 20px; background-color: #f9f9f9; border-radius: 8px; border: 1px solid #ddd;">
+      <h3 style="color: #4a90e2; margin-bottom: 15px;">Navigate Through This Experiment:</h3>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+        <a href="aim.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px; ">Aim</a>
+        <a href="theory.html" style="padding: 10px 15px; background-color: #007BFF; color: white; text-decoration: none; border-radius: 4px; font-weight: bold;">Theory</a>
+        <a href="algorithm.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px; ">Algorithm</a>
+        <a href="sim.html" style="padding: 10px 15px; background-color: #ff9800; color: white; text-decoration: none; border-radius: 4px; font-weight: bold;">Simulation</a>
+        <a href="output.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px; ">Output</a>
+        <a href="result.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px; ">Result</a>
+        <a href="practice.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px; ">Practice</a>
+      </div>
+    </div>
+
+  </main>
+  <!-- Modal Menu -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <div class="modal-header">
+        <img src="../logo.jpg" alt="Logo" class="modal-logo"/>
+        <span class="close-btn" id="closeModal">&times;</span>
+      </div>
+      <ul class="modal-menu">
+        <li><a href="../index.html">Introduction</a></li>
+        <li><a href="../objective.html">Objective</a></li>
+        <li><a href="../LOE.html">List of experiments</a></li>
+        <li><a href="../taraud.html">Target Audience</a></li>
+        <li><a href="../coal.html">Course Alignment</a></li>
+        <li><a href="../feed.html">Feedback</a></li>
+      </ul>
+    </div>
+  </div>
+  <script src="../script.js"></script>
+</body>
+</html>

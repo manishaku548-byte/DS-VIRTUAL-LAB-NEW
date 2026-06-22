@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 2 Output - Arrays and Strings</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header>
+    <div class="menu-bar">
+      <div class="menu-icon" id="menuToggle">&#9776;</div>
+      <div class="logo">
+        <img src="../logo.jpg" alt="Virtual Labs Logo" />
+      </div>
+    </div>
+    <div class="orange-line"></div>
+    <h2 align="left" style="color:#4a90e2"><div class="section">Computer Science and Engineering</div></h2>
+  </header>
+  <main class="content">
+    <h1 align="center">Output</h1>
+    
+    <h2>Simulation 1: Insert Element in Array</h2>
+    <p>When inserting element 25 at position 2 in array [10, 20, 30, 40]:</p>
+    <ul>
+      <li>Original array: [10, 20, 30, 40]</li>
+      <li>Step 1: Shift elements from position 2 to the right (30→40, 40→end)</li>
+      <li>Step 2: Insert 25 at position 2</li>
+      <li>Result: [10, 20, 25, 30, 40]</li>
+      <li>Operations: 2 shifts + 1 insert = 3 operations (O(n) complexity)</li>
+    </ul>
+    
+    <h2>Simulation 2: Delete Element from Array</h2>
+    <p>When deleting element at position 2 from array [10, 20, 30, 40, 50]:</p>
+    <ul>
+      <li>Original array: [10, 20, 30, 40, 50]</li>
+      <li>Element to delete: 30 (at position 2)</li>
+      <li>Step 1: Shift elements from position 3 to the left (40→position 2, 50→position 3)</li>
+      <li>Step 2: Update size (decrease by 1)</li>
+      <li>Result: [10, 20, 40, 50]</li>
+      <li>Operations: 2 shifts = O(n) complexity</li>
+    </ul>
+    
+    <h2>Simulation 3: 2D Array Traversal</h2>
+    <p>For a 3×3 matrix:</p>
+    <ul>
+      <li>Matrix elements: arr[0][0]=1, arr[0][1]=2, arr[0][2]=3, arr[1][0]=4, ...</li>
+      <li>Traversal order: Row by row (row-major order)</li>
+      <li>Total elements visited: 9 (3×3)</li>
+      <li>Time Complexity: O(3×3) = O(m×n)</li>
+    </ul>
+    
+    <h2>Simulation 4: String Concatenation</h2>
+    <p>When concatenating "Hello" and "World":</p>
+    <ul>
+      <li>String 1: "Hello" (length: 5)</li>
+      <li>String 2: "World" (length: 5)</li>
+      <li>Step 1: Copy all 5 characters from String 1</li>
+      <li>Step 2: Copy all 5 characters from String 2</li>
+      <li>Result: "HelloWorld"</li>
+      <li>Total characters copied: 10 (5+5)</li>
+      <li>Time Complexity: O(5+5) = O(n+m)</li>
+    </ul>
+    
+    <h2>Key Observations</h2>
+    <ul>
+      <li>Array insertion/deletion requires shifting, making them O(n) operations</li>
+      <li>2D array traversal requires nested loops, resulting in O(m×n) complexity</li>
+      <li>String operations involve character-by-character processing</li>
+      <li>Visual representation helps understand how elements move during operations</li>
+      <li>Understanding these outputs is crucial for efficient algorithm design</li>
+    </ul>
+  
+    <!-- Navigation for Module Sections -->
+    <div style="margin-top: 40px; padding: 20px; background-color: #f9f9f9; border-radius: 8px; border: 1px solid #ddd;">
+      <h3 style="color: #4a90e2; margin-bottom: 15px;">Navigate Through This Experiment:</h3>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+        <a href="aim.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px; ">Aim</a>
+        <a href="theory.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px; ">Theory</a>
+        <a href="algorithm.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px; ">Algorithm</a>
+        <a href="sim.html" style="padding: 10px 15px; background-color: #ff9800; color: white; text-decoration: none; border-radius: 4px; font-weight: bold;">Simulation</a>
+        <a href="output.html" style="padding: 10px 15px; background-color: #007BFF; color: white; text-decoration: none; border-radius: 4px; font-weight: bold;">Output</a>
+        <a href="result.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px; ">Result</a>
+        <a href="practice.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px; ">Practice</a>
+      </div>
+    </div>
+
+  </main>
+  <!-- Modal Menu -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <div class="modal-header">
+        <img src="../logo.jpg" alt="Logo" class="modal-logo"/>
+        <span class="close-btn" id="closeModal">&times;</span>
+      </div>
+      <ul class="modal-menu">
+        <li><a href="../index.html">Introduction</a></li>
+        <li><a href="../objective.html">Objective</a></li>
+        <li><a href="../LOE.html">List of experiments</a></li>
+        <li><a href="../taraud.html">Target Audience</a></li>
+        <li><a href="../coal.html">Course Alignment</a></li>
+        <li><a href="../feed.html">Feedback</a></li>
+      </ul>
+    </div>
+  </div>
+  <script src="../script.js"></script>
+</body>
+</html>

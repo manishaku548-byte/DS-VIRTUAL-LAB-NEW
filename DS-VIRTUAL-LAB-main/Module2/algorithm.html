@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 2 Algorithm - Arrays and Strings</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header>
+    <div class="menu-bar">
+      <div class="menu-icon" id="menuToggle">&#9776;</div>
+      <div class="logo">
+        <img src="../logo.jpg" alt="Virtual Labs Logo" />
+      </div>
+    </div>
+    <div class="orange-line"></div>
+    <h2 align="left" style="color:#4a90e2"><div class="section">Computer Science and Engineering</div></h2>
+  </header>
+  <main class="content">
+    <h1 align="center">Algorithm</h1>
+    
+    <h2>Algorithm 1: Insert Element in Array</h2>
+    <p><b>Problem:</b> Insert an element at a specific position in an array.</p>
+    <ol>
+      <li>Start</li>
+      <li>Read array <code>arr[]</code>, size <code>n</code>, element <code>element</code>, position <code>pos</code></li>
+      <li>If <code>pos < 0</code> or <code>pos > n</code>, display "Invalid position" and stop</li>
+      <li>If array is full (<code>n >= MAX_SIZE</code>), display "Array overflow" and stop</li>
+      <li>Initialize <code>i = n - 1</code></li>
+      <li>Repeat while <code>i >= pos</code>:
+        <ul>
+          <li><code>arr[i + 1] = arr[i]</code> (shift right)</li>
+          <li><code>i = i - 1</code></li>
+        </ul>
+      </li>
+      <li><code>arr[pos] = element</code></li>
+      <li><code>n = n + 1</code> (update size)</li>
+      <li>Display "Element inserted successfully"</li>
+      <li>Stop</li>
+    </ol>
+    <p><b>Time Complexity:</b> O(n) - worst case when inserting at beginning</p>
+    <p><b>Space Complexity:</b> O(1)</p>
+    
+    <h2>Algorithm 2: Delete Element from Array</h2>
+    <p><b>Problem:</b> Delete an element from a specific position in an array.</p>
+    <ol>
+      <li>Start</li>
+      <li>Read array <code>arr[]</code>, size <code>n</code>, position <code>pos</code></li>
+      <li>If <code>pos < 0</code> or <code>pos >= n</code>, display "Invalid position" and stop</li>
+      <li>If array is empty (<code>n == 0</code>), display "Array underflow" and stop</li>
+      <li>Initialize <code>i = pos</code></li>
+      <li>Repeat while <code>i < n - 1</code>:
+        <ul>
+          <li><code>arr[i] = arr[i + 1]</code> (shift left)</li>
+          <li><code>i = i + 1</code></li>
+        </ul>
+      </li>
+      <li><code>n = n - 1</code> (update size)</li>
+      <li>Display "Element deleted successfully"</li>
+      <li>Stop</li>
+    </ol>
+    <p><b>Time Complexity:</b> O(n) - worst case when deleting from beginning</p>
+    <p><b>Space Complexity:</b> O(1)</p>
+    
+    <h2>Algorithm 3: Traverse 2D Array</h2>
+    <p><b>Problem:</b> Traverse and display all elements of a 2D array.</p>
+    <ol>
+      <li>Start</li>
+      <li>Read 2D array <code>arr[][]</code>, rows <code>m</code>, columns <code>n</code></li>
+      <li>Initialize <code>i = 0</code></li>
+      <li>Repeat while <code>i < m</code>:
+        <ul>
+          <li>Initialize <code>j = 0</code></li>
+          <li>Repeat while <code>j < n</code>:
+            <ul>
+              <li>Display <code>arr[i][j]</code></li>
+              <li><code>j = j + 1</code></li>
+            </ul>
+          </li>
+          <li><code>i = i + 1</code></li>
+        </ul>
+      </li>
+      <li>Stop</li>
+    </ol>
+    <p><b>Time Complexity:</b> O(m×n)</p>
+    <p><b>Space Complexity:</b> O(1)</p>
+    
+    <h2>Algorithm 4: String Concatenation</h2>
+    <p><b>Problem:</b> Concatenate two strings.</p>
+    <ol>
+      <li>Start</li>
+      <li>Read strings <code>str1</code> and <code>str2</code></li>
+      <li>Initialize <code>result = ""</code> (empty string)</li>
+      <li>Initialize <code>i = 0</code></li>
+      <li>Repeat while <code>i < length(str1)</code>:
+        <ul>
+          <li><code>result = result + str1[i]</code></li>
+          <li><code>i = i + 1</code></li>
+        </ul>
+      </li>
+      <li>Initialize <code>j = 0</code></li>
+      <li>Repeat while <code>j < length(str2)</code>:
+        <ul>
+          <li><code>result = result + str2[j]</code></li>
+          <li><code>j = j + 1</code></li>
+        </ul>
+      </li>
+      <li>Display <code>result</code></li>
+      <li>Stop</li>
+    </ol>
+    <p><b>Time Complexity:</b> O(n+m) where n and m are lengths of str1 and str2</p>
+    <p><b>Space Complexity:</b> O(n+m)</p>
+    
+    <h2>Algorithm 5: String Length</h2>
+    <p><b>Problem:</b> Calculate the length of a string.</p>
+    <ol>
+      <li>Start</li>
+      <li>Read string <code>str</code></li>
+      <li>Initialize <code>length = 0</code></li>
+      <li>Initialize <code>i = 0</code></li>
+      <li>Repeat while <code>str[i] != '\0'</code> (null character):
+        <ul>
+          <li><code>length = length + 1</code></li>
+          <li><code>i = i + 1</code></li>
+        </ul>
+      </li>
+      <li>Display <code>length</code></li>
+      <li>Stop</li>
+    </ol>
+    <p><b>Time Complexity:</b> O(n) where n is string length</p>
+    <p><b>Space Complexity:</b> O(1)</p>
+    
+    <h2>AKTU Exam Notes</h2>
+    <ul>
+      <li>Array insertion requires shifting elements right</li>
+      <li>Array deletion requires shifting elements left</li>
+      <li>Both insertion and deletion have O(n) time complexity</li>
+      <li>2D array traversal requires nested loops</li>
+      <li>String operations often require character-by-character processing</li>
+      <li>Always check bounds before array access</li>
+      <li>Strings are null-terminated in C/C++</li>
+    </ul>
+  
+    <!-- Navigation for Module Sections -->
+    <div style="margin-top: 40px; padding: 20px; background-color: #f9f9f9; border-radius: 8px; border: 1px solid #ddd;">
+      <h3 style="color: #4a90e2; margin-bottom: 15px;">Navigate Through This Experiment:</h3>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+        <a href="aim.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px; ">Aim</a>
+        <a href="theory.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px; ">Theory</a>
+        <a href="algorithm.html" style="padding: 10px 15px; background-color: #007BFF; color: white; text-decoration: none; border-radius: 4px; font-weight: bold;">Algorithm</a>
+        <a href="sim.html" style="padding: 10px 15px; background-color: #ff9800; color: white; text-decoration: none; border-radius: 4px; font-weight: bold;">Simulation</a>
+        <a href="output.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px; ">Output</a>
+        <a href="result.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px; ">Result</a>
+        <a href="practice.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px; ">Practice</a>
+      </div>
+    </div>
+
+  </main>
+  <!-- Modal Menu -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <div class="modal-header">
+        <img src="../logo.jpg" alt="Logo" class="modal-logo"/>
+        <span class="close-btn" id="closeModal">&times;</span>
+      </div>
+      <ul class="modal-menu">
+        <li><a href="../index.html">Introduction</a></li>
+        <li><a href="../objective.html">Objective</a></li>
+        <li><a href="../LOE.html">List of experiments</a></li>
+        <li><a href="../taraud.html">Target Audience</a></li>
+        <li><a href="../coal.html">Course Alignment</a></li>
+        <li><a href="../feed.html">Feedback</a></li>
+      </ul>
+    </div>
+  </div>
+  <script src="../script.js"></script>
+</body>
+</html>

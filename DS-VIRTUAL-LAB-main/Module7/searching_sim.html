@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 7 Simulation - Searching</title>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .sim-box { border: 1px solid #ccc; padding: 16px; margin: 16px 0; border-radius: 8px; background-color: #f9f9f9; }
+    .sim-controls { margin-bottom: 12px; }
+    .sim-controls label { margin-right: 10px; font-weight: 500; }
+    .sim-controls input { padding: 5px; margin: 0 5px; width: 200px; }
+    .sim-controls button { padding: 8px 16px; background-color: #007BFF; color: white; border: none; border-radius: 4px; cursor: pointer; margin-left: 10px; }
+    .sim-controls button:hover { background-color: #0056b3; }
+    .sim-output { font-family: monospace; background: white; padding: 12px; border-radius: 4px; border: 1px solid #ddd; min-height: 50px; }
+    .step-highlight { background-color: lightyellow; padding: 2px 4px; }
+    .complexity-box { margin-top: 15px; padding: 10px; background-color: #e7f3ff; border-left: 4px solid #007BFF; }
+    .array-visual { margin: 20px 0; padding: 15px; background: white; border-radius: 8px; border: 1px solid #ddd; }
+    .array-container { display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap; margin: 15px 0; }
+    .array-element { width: 60px; height: 60px; border: 2px solid #333; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 18px; background-color: #fff; transition: all 0.3s; position: relative; }
+    .array-element.index { font-size: 12px; position: absolute; top: -20px; color: #666; }
+    .array-element.checking { background-color: #FFD700; border-color: #FF8C00; transform: scale(1.15); box-shadow: 0 0 10px rgba(255, 215, 0, 0.5); }
+    .array-element.found { background-color: #90EE90; border-color: #006400; animation: foundPulse 0.5s; }
+    .array-element.eliminated { background-color: #D3D3D3; border-color: #808080; opacity: 0.5; }
+    .array-element.left-bound, .array-element.right-bound { background-color: #87CEEB; border-color: #4682B4; }
+    @keyframes foundPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
+    .algorithm-selector { margin: 15px 0; padding: 10px; background-color: #f0f0f0; border-radius: 4px; }
+    .algorithm-selector select { padding: 8px; font-size: 14px; width: 200px; }
+    .search-info { margin: 10px 0; padding: 10px; background-color: #fff3cd; border-left: 4px solid #ffc107; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="menu-bar">
+      <div class="menu-icon" id="menuToggle">&#9776;</div>
+      <div class="logo">
+        <img src="../logo.jpg" alt="Virtual Labs Logo" />
+      </div>
+    </div>
+    <div class="orange-line"></div>
+    <h2 align="left" style="color:#4a90e2"><div class="section">Computer Science and Engineering</div></h2>
+  </header>
+  <main class="content">
+    <h1 align="center">Simulation: Searching Algorithms</h1>
+    <p>Linear Search and Binary Search simulations demonstrate step-by-step element comparison and search process.</p>
+  
+    <div class="sim-box">
+      <h3>Searching Algorithm Simulation</h3>
+      <div class="sim-controls">
+        <label>Array (comma-separated): 
+          <input type="text" id="arrayInput" value="10, 20, 30, 40, 50, 60, 70, 80, 90" style="width: 300px;">
+        </label>
+        <button onclick="resetArray()">Reset Array</button>
+      </div>
+      
+      <div class="sim-controls">
+        <label>Search Value: 
+          <input type="number" id="searchValue" value="50" style="width: 100px;">
+        </label>
+      </div>
+      
+      <div class="algorithm-selector">
+        <label><strong>Select Algorithm: </strong>
+          <select id="algorithmSelect">
+            <option value="linear">Linear Search</option>
+            <option value="binary">Binary Search</option>
+          </select>
+        </label>
+        <button onclick="runSearching()" style="margin-left: 15px;">Run Search</button>
+        <button onclick="resetVisualization()">Reset Visualization</button>
+      </div>
+      
+      <div class="search-info" id="searchInfo" style="display: none;">
+        <strong>Search Range:</strong> <span id="searchRange"></span><br>
+        <strong>Current Middle/Position:</strong> <span id="currentPos"></span>
+      </div>
+      
+      <div class="array-visual">
+        <h4>Array Visualization:</h4>
+        <div class="array-container" id="arrayVisualization"></div>
+      </div>
+      
+      <div class="sim-output" id="searchingOutput">Select an algorithm and click "Run Search" to see step-by-step execution...</div>
+      
+      <div class="complexity-box" id="complexityInfo">
+        <strong>Time Complexity:</strong> Varies by algorithm<br>
+        <strong>Space Complexity:</strong> Varies by algorithm<br>
+        Select an algorithm to see specific complexity details.
+      </div>
+    </div>
+    
+    <script>
+      let originalArray = [];
+      let currentArray = [];
+      let searchingSteps = [];
+      let isSorted = true;
+      
+      const complexities = {
+        linear: {
+          time: "Best: O(1), Average: O(n/2), Worst: O(n)",
+          space: "O(1)",
+          note: "Works on both sorted and unsorted arrays"
+        },
+        binary: {
+          time: "Best: O(1), Average: O(log n), Worst: O(log n)",
+          space: "O(1) iterative, O(log n) recursive",
+          note: "Requires sorted array"
+        }
+      };
+      
+      function resetArray() {
+        const input = document.getElementById('arrayInput').value;
+        originalArray = input.split(',').map(x => parseInt(x.trim())).filter(x => !isNaN(x));
+        if (originalArray.length === 0) {
+          alert('Please enter valid numbers');
+          originalArray = [10, 20, 30, 40, 50, 60, 70, 80, 90];
+          document.getElementById('arrayInput').value = originalArray.join(', ');
+        }
+        
+        // Check if sorted
+        isSorted = true;
+        for (let i = 1; i < originalArray.length; i++) {
+          if (originalArray[i] < originalArray[i-1]) {
+            isSorted = false;
+            break;
+          }
+        }
+        
+        currentArray = [...originalArray];
+        visualizeArray();
+        resetVisualization();
+      }
+      
+      function visualizeArray(indices = {}) {
+        const container = document.getElementById('arrayVisualization');
+        container.innerHTML = '';
+        
+        currentArray.forEach((val, idx) => {
+          const element = document.createElement('div');
+          element.className = 'array-element';
+          element.textContent = val;
+          const indexLabel = document.createElement('div');
+          indexLabel.className = 'index';
+          indexLabel.textContent = `[${idx}]`;
+          element.appendChild(indexLabel);
+          
+          if (indices.checking === idx) {
+            element.classList.add('checking');
+          }
+          if (indices.found === idx) {
+            element.classList.add('found');
+          }
+          if (indices.eliminated && indices.eliminated.includes(idx)) {
+            element.classList.add('eliminated');
+          }
+          if (indices.leftBound === idx) {
+            element.classList.add('left-bound');
+          }
+          if (indices.rightBound === idx) {
+            element.classList.add('right-bound');
+          }
+          
+          container.appendChild(element);
+        });
+      }
+      
+      function runSearching() {
+        const algorithm = document.getElementById('algorithmSelect').value;
+        const searchVal = parseInt(document.getElementById('searchValue').value);
+        
+        if (isNaN(searchVal)) {
+          alert('Please enter a valid search value');
+          return;
+        }
+        
+        if (algorithm === 'binary' && !isSorted) {
+          alert('Binary Search requires a sorted array. Please sort your array first.');
+          return;
+        }
+        
+        resetArray();
+        
+        // Update complexity info
+        const info = complexities[algorithm];
+        document.getElementById('complexityInfo').innerHTML = `
+          <strong>Time Complexity:</strong> ${info.time}<br>
+          <strong>Space Complexity:</strong> ${info.space}<br>
+          <strong>Note:</strong> ${info.note}
+        `;
+        
+        searchingSteps = [];
+        
+        if (algorithm === 'linear') {
+          linearSearch(searchVal);
+        } else {
+          binarySearch(searchVal);
+        }
+        
+        displaySteps();
+      }
+      
+      function linearSearch(target) {
+        let stepNum = 1;
+        
+        searchingSteps.push({
+          array: [...originalArray],
+          message: `Starting Linear Search for value ${target}`,
+          indices: {}
+        });
+        
+        for (let i = 0; i < originalArray.length; i++) {
+          searchingSteps.push({
+            array: [...originalArray],
+            message: `Step ${stepNum}: Check arr[${i}] = ${originalArray[i]}`,
+            indices: { checking: i }
+          });
+          stepNum++;
+          
+          if (originalArray[i] === target) {
+            searchingSteps.push({
+              array: [...originalArray],
+              message: `✓ FOUND! Element ${target} is at index ${i}`,
+              indices: { found: i }
+            });
+            return;
+          } else {
+            searchingSteps.push({
+              array: [...originalArray],
+              message: `Step ${stepNum}: arr[${i}] = ${originalArray[i]} ≠ ${target}, continue...`,
+              indices: { checking: i }
+            });
+            stepNum++;
+          }
+        }
+        
+        searchingSteps.push({
+          array: [...originalArray],
+          message: `✗ NOT FOUND! Element ${target} is not in the array`,
+          indices: {}
+        });
+      }
+      
+      function binarySearch(target) {
+        let left = 0;
+        let right = originalArray.length - 1;
+        let stepNum = 1;
+        
+        searchingSteps.push({
+          array: [...originalArray],
+          message: `Starting Binary Search for value ${target} in sorted array`,
+          indices: { leftBound: left, rightBound: right }
+        });
+        
+        while (left <= right) {
+          const mid = Math.floor((left + right) / 2);
+          
+          searchingSteps.push({
+            array: [...originalArray],
+            message: `Step ${stepNum}: Calculate mid = (${left} + ${right}) / 2 = ${mid}`,
+            indices: { leftBound: left, rightBound: right, checking: mid }
+          });
+          stepNum++;
+          
+          document.getElementById('searchInfo').style.display = 'block';
+          document.getElementById('searchRange').textContent = `[${left}, ${right}]`;
+          document.getElementById('currentPos').textContent = `mid = ${mid} (value: ${originalArray[mid]})`;
+          
+          searchingSteps.push({
+            array: [...originalArray],
+            message: `Step ${stepNum}: Compare arr[${mid}] = ${originalArray[mid]} with target ${target}`,
+            indices: { leftBound: left, rightBound: right, checking: mid }
+          });
+          stepNum++;
+          
+          if (originalArray[mid] === target) {
+            searchingSteps.push({
+              array: [...originalArray],
+              message: `✓ FOUND! Element ${target} is at index ${mid}`,
+              indices: { found: mid }
+            });
+            document.getElementById('searchInfo').style.display = 'none';
+            return;
+          } else if (originalArray[mid] < target) {
+            searchingSteps.push({
+              array: [...originalArray],
+              message: `Step ${stepNum}: arr[${mid}] = ${originalArray[mid]} < ${target}, search right half`,
+              indices: { 
+                leftBound: left, 
+                rightBound: right, 
+                checking: mid,
+                eliminated: Array.from({length: mid - left + 1}, (_, i) => left + i)
+              }
+            });
+            left = mid + 1;
+            stepNum++;
+          } else {
+            searchingSteps.push({
+              array: [...originalArray],
+              message: `Step ${stepNum}: arr[${mid}] = ${originalArray[mid]} > ${target}, search left half`,
+              indices: { 
+                leftBound: left, 
+                rightBound: right, 
+                checking: mid,
+                eliminated: Array.from({length: right - mid + 1}, (_, i) => mid + i)
+              }
+            });
+            right = mid - 1;
+            stepNum++;
+          }
+          
+          if (left <= right) {
+            searchingSteps.push({
+              array: [...originalArray],
+              message: `Step ${stepNum}: New search range: [${left}, ${right}]`,
+              indices: { leftBound: left, rightBound: right }
+            });
+            stepNum++;
+          }
+        }
+        
+        searchingSteps.push({
+          array: [...originalArray],
+          message: `✗ NOT FOUND! Element ${target} is not in the array`,
+          indices: {}
+        });
+        document.getElementById('searchInfo').style.display = 'none';
+      }
+      
+      function displaySteps() {
+        const output = document.getElementById('searchingOutput');
+        let html = '';
+        
+        searchingSteps.forEach((step, idx) => {
+          html += `<span class="step-highlight">${step.message}</span><br>`;
+        });
+        
+        output.innerHTML = html;
+        
+        // Animate through steps
+        animateSteps();
+      }
+      
+      function animateSteps() {
+        let stepIdx = 0;
+        const interval = setInterval(() => {
+          if (stepIdx < searchingSteps.length) {
+            const step = searchingSteps[stepIdx];
+            visualizeArray(step.indices);
+            
+            if (step.indices.leftBound !== undefined || step.indices.rightBound !== undefined) {
+              document.getElementById('searchInfo').style.display = 'block';
+              if (step.indices.checking !== undefined) {
+                const mid = step.indices.checking;
+                document.getElementById('currentPos').textContent = `mid = ${mid} (value: ${originalArray[mid]})`;
+              }
+              if (step.indices.leftBound !== undefined && step.indices.rightBound !== undefined) {
+                document.getElementById('searchRange').textContent = `[${step.indices.leftBound}, ${step.indices.rightBound}]`;
+              }
+            }
+            
+            stepIdx++;
+          } else {
+            clearInterval(interval);
+            if (stepIdx > 0 && searchingSteps[stepIdx - 1].indices.found === undefined) {
+              document.getElementById('searchInfo').style.display = 'none';
+            }
+          }
+        }, 1500);
+      }
+      
+      function resetVisualization() {
+        document.getElementById('searchingOutput').innerHTML = 'Select an algorithm and click "Run Search" to see step-by-step execution...';
+        document.getElementById('searchInfo').style.display = 'none';
+        searchingSteps = [];
+        resetArray();
+      }
+      
+      // Initialize
+      window.onload = function() {
+        resetArray();
+      };
+    </script>
+    
+    <!-- Navigation for Module Sections -->
+    <div style="margin-top: 40px; padding: 20px; background-color: #f9f9f9; border-radius: 8px; border: 1px solid #ddd;">
+      <h3 style="color: #4a90e2; margin-bottom: 15px;">Navigate Through This Experiment:</h3>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+        <a href="searching_aim.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px; ">Aim</a>
+        <a href="searching_theory.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px; ">Theory</a>
+        <a href="searching_algorithm.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px; ">Algorithm</a>
+        <a href="searching_sim.html" style="padding: 10px 15px; background-color: #ff9800; color: white; text-decoration: none; border-radius: 4px; font-weight: bold;">Simulation</a>
+        <a href="searching_output.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px; ">Output</a>
+        <a href="searching_result.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px; ">Result</a>
+        <a href="searching_practice.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px; ">Practice</a>
+      </div>
+    </div>
+
+  </main>
+  <!-- Modal Menu -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <div class="modal-header">
+        <img src="../logo.jpg" alt="Logo" class="modal-logo"/>
+        <span class="close-btn" id="closeModal">&times;</span>
+      </div>
+      <ul class="modal-menu">
+        <li><a href="../index.html">Introduction</a></li>
+        <li><a href="../objective.html">Objective</a></li>
+        <li><a href="../LOE.html">List of experiments</a></li>
+        <li><a href="../taraud.html">Target Audience</a></li>
+        <li><a href="../coal.html">Course Alignment</a></li>
+        <li><a href="../feed.html">Feedback</a></li>
+      </ul>
+    </div>
+  </div>
+  <script src="../script.js"></script>
+</body>
+</html>

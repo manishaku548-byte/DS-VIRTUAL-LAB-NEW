@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 6 Simulation - Graph</title>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .sim-box { border: 1px solid #ccc; padding: 16px; margin: 16px 0; border-radius: 8px; background-color: #f9f9f9; }
+    .sim-controls { margin-bottom: 12px; }
+    .sim-controls label { margin-right: 10px; font-weight: 500; }
+    .sim-controls input { padding: 5px; margin: 0 5px; width: 200px; }
+    .sim-controls button { padding: 8px 16px; background-color: #007BFF; color: white; border: none; border-radius: 4px; cursor: pointer; margin-left: 10px; }
+    .sim-controls button:hover { background-color: #0056b3; }
+    .sim-output { font-family: monospace; background: white; padding: 12px; border-radius: 4px; border: 1px solid #ddd; min-height: 50px; }
+    .step-highlight { background-color: lightyellow; padding: 2px 4px; }
+    .complexity-box { margin-top: 15px; padding: 10px; background-color: #e7f3ff; border-left: 4px solid #007BFF; }
+    .graph-container { margin: 20px 0; padding: 20px; background: white; border-radius: 8px; border: 1px solid #ddd; min-height: 300px; position: relative; }
+    .graph-node { position: absolute; width: 50px; height: 50px; border-radius: 50%; border: 3px solid #333; background-color: #fff; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 18px; cursor: pointer; }
+    .graph-node.visited { background-color: #90EE90; border-color: #006400; }
+    .graph-node.current { background-color: #FFD700; border-color: #FF8C00; animation: pulse 1s infinite; }
+    .graph-node.start { background-color: #87CEEB; border-color: #4682B4; }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.15); }
+    }
+    .graph-edge { position: absolute; border: 2px solid #666; pointer-events: none; z-index: 0; }
+    .graph-edge.traversed { border-color: #FF4500; border-width: 3px; }
+    .queue-display, .stack-display { margin: 10px 0; padding: 10px; background-color: #f0f0f0; border-radius: 4px; font-family: monospace; }
+    .queue-item, .stack-item { display: inline-block; padding: 5px 10px; margin: 2px; background-color: #007BFF; color: white; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="menu-bar">
+      <div class="menu-icon" id="menuToggle">&#9776;</div>
+      <div class="logo">
+        <img src="../logo.jpg" alt="Virtual Labs Logo" />
+      </div>
+    </div>
+    <div class="orange-line"></div>
+    <h2 align="left" style="color:#4a90e2"><div class="section">Computer Science and Engineering</div></h2>
+  </header>
+  <main class="content">
+    <h1 align="center">Simulation: Graph Traversals</h1>
+    <p>BFS and DFS simulations demonstrate how vertices are visited level-by-level (BFS) or depth-first (DFS) with visual step-by-step execution.</p>
+  
+    <div class="sim-box">
+      <h3>Graph Traversal Simulation</h3>
+      <p>Enter graph edges in format: "A-B,B-C,C-D" (undirected graph). Or use preset graph.</p>
+      <div class="sim-controls">
+        <label>Edges (comma-separated, format: A-B): 
+          <input type="text" id="edgesInput" value="0-1,0-2,1-3,1-4,2-5,2-6" style="width: 300px;">
+        </label>
+        <button onclick="buildGraph()">Build Graph</button>
+        <button onclick="usePresetGraph()">Use Preset Graph</button>
+        <button onclick="resetGraph()">Reset</button>
+      </div>
+      
+      <div class="sim-controls" style="margin-top: 15px;">
+        <label>Start Vertex: 
+          <input type="text" id="startVertex" value="0" style="width: 50px;">
+        </label>
+        <button onclick="runBFS()">BFS Traversal</button>
+        <button onclick="runDFS()">DFS Traversal</button>
+        <button onclick="resetTraversal()">Reset Traversal</button>
+      </div>
+      
+      <div class="queue-display" id="queueDisplay" style="display: none;">
+        <strong>Queue (BFS):</strong> <span id="queueContent"></span>
+      </div>
+      <div class="stack-display" id="stackDisplay" style="display: none;">
+        <strong>Stack (DFS):</strong> <span id="stackContent"></span>
+      </div>
+      
+      <div class="graph-container" id="graphVisualization">
+        <p>Click "Build Graph" to visualize the graph</p>
+      </div>
+      
+      <div class="sim-output" id="traversalOutput">Select a traversal method to see step-by-step execution...</div>
+      
+      <div class="complexity-box">
+        <strong>BFS (Breadth First Search):</strong><br>
+        - Uses Queue data structure<br>
+        - Visits all neighbors before moving to next level<br>
+        - Time Complexity: O(V+E)<br>
+        - Space Complexity: O(V)<br><br>
+        <strong>DFS (Depth First Search):</strong><br>
+        - Uses Stack (recursion) data structure<br>
+        - Goes deep before exploring neighbors<br>
+        - Time Complexity: O(V+E)<br>
+        - Space Complexity: O(V) for recursion stack
+      </div>
+    </div>
+    
+    <script>
+      let graph = {};
+      let nodePositions = {};
+      let traversalSteps = [];
+      let visited = new Set();
+      
+      function buildGraph() {
+        const input = document.getElementById('edgesInput').value;
+        const edges = input.split(',').map(e => e.trim());
+        
+        graph = {};
+        const nodes = new Set();
+        
+        edges.forEach(edge => {
+          const [u, v] = edge.split('-').map(n => n.trim());
+          if (u && v) {
+            nodes.add(u);
+            nodes.add(v);
+            
+            if (!graph[u]) graph[u] = [];
+            if (!graph[v]) graph[v] = [];
+            
+            if (!graph[u].includes(v)) graph[u].push(v);
+            if (!graph[v].includes(u)) graph[v].push(u);
+          }
+        });
+        
+        visualizeGraph();
+        resetTraversal();
+      }
+      
+      function usePresetGraph() {
+        document.getElementById('edgesInput').value = '0-1,0-2,1-3,1-4,2-5,2-6';
+        document.getElementById('startVertex').value = '0';
+        buildGraph();
+      }
+      
+      function visualizeGraph() {
+        const container = document.getElementById('graphVisualization');
+        const nodes = Object.keys(graph);
+        
+        if (nodes.length === 0) {
+          container.innerHTML = '<p>No graph to display</p>';
+          return;
+        }
+        
+        // Calculate positions in a circular layout
+        const centerX = 400;
+        const centerY = 200;
+        const radius = 150;
+        const angleStep = (2 * Math.PI) / nodes.length;
+        
+        nodePositions = {};
+        nodes.forEach((node, idx) => {
+          const angle = idx * angleStep;
+          nodePositions[node] = {
+            x: centerX + radius * Math.cos(angle),
+            y: centerY + radius * Math.sin(angle)
+          };
+        });
+        
+        let html = '';
+        
+        // Draw edges first (so they appear behind nodes)
+        Object.keys(graph).forEach(u => {
+          graph[u].forEach(v => {
+            const uPos = nodePositions[u];
+            const vPos = nodePositions[v];
+            const edgeId = `edge-${u}-${v}`;
+            const length = Math.sqrt(Math.pow(vPos.x - uPos.x, 2) + Math.pow(vPos.y - uPos.y, 2));
+            const angle = Math.atan2(vPos.y - uPos.y, vPos.x - uPos.x) * 180 / Math.PI;
+            
+            html += `<div class="graph-edge" id="${edgeId}" style="left: ${uPos.x}px; top: ${uPos.y}px; width: ${length}px; transform: rotate(${angle}deg); transform-origin: 0 50%;"></div>`;
+          });
+        });
+        
+        // Draw nodes
+        Object.keys(nodePositions).forEach(node => {
+          const pos = nodePositions[node];
+          html += `<div class="graph-node" id="node-${node}" style="left: ${pos.x - 25}px; top: ${pos.y - 25}px;">${node}</div>`;
+        });
+        
+        container.innerHTML = html;
+      }
+      
+      function runBFS() {
+        const start = document.getElementById('startVertex').value;
+        if (!graph[start]) {
+          alert('Start vertex not found in graph');
+          return;
+        }
+        
+        resetTraversal();
+        document.getElementById('queueDisplay').style.display = 'block';
+        document.getElementById('stackDisplay').style.display = 'none';
+        
+        const queue = [start];
+        visited = new Set([start]);
+        traversalSteps = [];
+        const result = [];
+        
+        let stepNum = 1;
+        let output = '<b>BFS Traversal - Step-by-step execution:</b><br><br>';
+        
+        while (queue.length > 0) {
+          const current = queue.shift();
+          result.push(current);
+          
+          output += `<span class="step-highlight">Step ${stepNum}:</span> Dequeue ${current} → Add to result<br>`;
+          output += `&nbsp;&nbsp;&nbsp;Visiting neighbors of ${current}: `;
+          
+          const neighbors = graph[current] || [];
+          const unvisitedNeighbors = neighbors.filter(n => !visited.has(n));
+          
+          if (unvisitedNeighbors.length > 0) {
+            output += unvisitedNeighbors.join(', ') + '<br>';
+            unvisitedNeighbors.forEach(neighbor => {
+              visited.add(neighbor);
+              queue.push(neighbor);
+              output += `&nbsp;&nbsp;&nbsp;→ Enqueue ${neighbor} (mark as visited)<br>`;
+            });
+          } else {
+            output += 'None (all neighbors already visited)<br>';
+          }
+          
+          output += `&nbsp;&nbsp;&nbsp;Queue: [${queue.join(', ')}]<br><br>`;
+          stepNum++;
+          
+          updateQueueDisplay(queue);
+          highlightNode(current, 'visited');
+          setTimeout(() => highlightNode(current, ''), 500);
+        }
+        
+        output += `<br><b>BFS Traversal Result:</b> [${result.join(', ')}]`;
+        document.getElementById('traversalOutput').innerHTML = output;
+        
+        // Animate traversal
+        animateTraversal(result);
+      }
+      
+      function runDFS() {
+        const start = document.getElementById('startVertex').value;
+        if (!graph[start]) {
+          alert('Start vertex not found in graph');
+          return;
+        }
+        
+        resetTraversal();
+        document.getElementById('queueDisplay').style.display = 'none';
+        document.getElementById('stackDisplay').style.display = 'block';
+        
+        visited = new Set();
+        traversalSteps = [];
+        const result = [];
+        let stepNum = 1;
+        let output = '<b>DFS Traversal - Step-by-step execution:</b><br><br>';
+        
+        function dfs(node) {
+          visited.add(node);
+          result.push(node);
+          
+          output += `<span class="step-highlight">Step ${stepNum}:</span> Visit ${node} → Add to result<br>`;
+          output += `&nbsp;&nbsp;&nbsp;Mark ${node} as visited<br>`;
+          
+          const neighbors = graph[node] || [];
+          const unvisitedNeighbors = neighbors.filter(n => !visited.has(n));
+          
+          if (unvisitedNeighbors.length > 0) {
+            output += `&nbsp;&nbsp;&nbsp;Exploring neighbors: ${unvisitedNeighbors.join(', ')}<br>`;
+            unvisitedNeighbors.forEach(neighbor => {
+              output += `&nbsp;&nbsp;&nbsp;→ Recursively visit ${neighbor}<br>`;
+              dfs(neighbor);
+              stepNum++;
+            });
+          } else {
+            output += `&nbsp;&nbsp;&nbsp;No unvisited neighbors, backtrack<br>`;
+          }
+          
+          output += `<br>`;
+          stepNum++;
+        }
+        
+        dfs(start);
+        
+        output += `<br><b>DFS Traversal Result:</b> [${result.join(', ')}]`;
+        document.getElementById('traversalOutput').innerHTML = output;
+        
+        // Animate traversal
+        animateTraversal(result);
+      }
+      
+      function updateQueueDisplay(queue) {
+        const queueContent = queue.map(v => `<span class="queue-item">${v}</span>`).join('');
+        document.getElementById('queueContent').innerHTML = queueContent || '<em>empty</em>';
+      }
+      
+      function highlightNode(node, className) {
+        const nodeEl = document.getElementById(`node-${node}`);
+        if (nodeEl) {
+          nodeEl.className = `graph-node ${className}`;
+        }
+      }
+      
+      function animateTraversal(order) {
+        order.forEach((node, idx) => {
+          setTimeout(() => {
+            highlightNode(node, 'current');
+            setTimeout(() => {
+              highlightNode(node, 'visited');
+            }, 500);
+          }, idx * 800);
+        });
+      }
+      
+      function resetGraph() {
+        document.getElementById('edgesInput').value = '0-1,0-2,1-3,1-4,2-5,2-6';
+        document.getElementById('startVertex').value = '0';
+        graph = {};
+        nodePositions = {};
+        document.getElementById('graphVisualization').innerHTML = '<p>Click "Build Graph" to visualize the graph</p>';
+        resetTraversal();
+      }
+      
+      function resetTraversal() {
+        document.getElementById('traversalOutput').innerHTML = 'Select a traversal method to see step-by-step execution...';
+        document.getElementById('queueDisplay').style.display = 'none';
+        document.getElementById('stackDisplay').style.display = 'none';
+        document.querySelectorAll('.graph-node').forEach(node => {
+          node.classList.remove('visited', 'current', 'start');
+        });
+        document.querySelectorAll('.graph-edge').forEach(edge => {
+          edge.classList.remove('traversed');
+        });
+        visited = new Set();
+        traversalSteps = [];
+      }
+      
+      // Initialize with preset graph
+      window.onload = function() {
+        usePresetGraph();
+      };
+    </script>
+    
+    <!-- Navigation for Module Sections -->
+    <div style="margin-top: 40px; padding: 20px; background-color: #f9f9f9; border-radius: 8px; border: 1px solid #ddd;">
+      <h3 style="color: #4a90e2; margin-bottom: 15px;">Navigate Through This Experiment:</h3>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+        <a href="aim.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px; ">Aim</a>
+        <a href="theory.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px; ">Theory</a>
+        <a href="algorithm.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px; ">Algorithm</a>
+        <a href="sim.html" style="padding: 10px 15px; background-color: #ff9800; color: white; text-decoration: none; border-radius: 4px; font-weight: bold;">Simulation</a>
+        <a href="output.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px; ">Output</a>
+        <a href="result.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px; ">Result</a>
+        <a href="practice.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px; ">Practice</a>
+      </div>
+    </div>
+
+  </main>
+  <!-- Modal Menu -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <div class="modal-header">
+        <img src="../logo.jpg" alt="Logo" class="modal-logo"/>
+        <span class="close-btn" id="closeModal">&times;</span>
+      </div>
+      <ul class="modal-menu">
+        <li><a href="../index.html">Introduction</a></li>
+        <li><a href="../objective.html">Objective</a></li>
+        <li><a href="../LOE.html">List of experiments</a></li>
+        <li><a href="../taraud.html">Target Audience</a></li>
+        <li><a href="../coal.html">Course Alignment</a></li>
+        <li><a href="../feed.html">Feedback</a></li>
+      </ul>
+    </div>
+  </div>
+  <script src="../script.js"></script>
+</body>
+</html>

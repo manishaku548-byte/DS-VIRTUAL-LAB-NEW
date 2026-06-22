@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 1 Simulation - Introduction to Data Structures</title>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .sim-box { border: 1px solid #ccc; padding: 16px; margin: 16px 0; border-radius: 8px; background-color: #f9f9f9; }
+    .sim-controls { margin-bottom: 12px; }
+    .sim-controls label { margin-right: 10px; font-weight: 500; }
+    .sim-controls input { padding: 5px; margin: 0 5px; width: 80px; }
+    .sim-controls button { padding: 8px 16px; background-color: #007BFF; color: white; border: none; border-radius: 4px; cursor: pointer; margin-left: 10px; }
+    .sim-controls button:hover { background-color: #0056b3; }
+    .sim-output { font-family: monospace; background: white; padding: 12px; border-radius: 4px; border: 1px solid #ddd; min-height: 50px; }
+    .step-highlight { background-color: lightyellow; padding: 2px 4px; }
+    .complexity-box { margin-top: 15px; padding: 10px; background-color: #e7f3ff; border-left: 4px solid #007BFF; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="menu-bar">
+      <div class="menu-icon" id="menuToggle">&#9776;</div>
+      <div class="logo">
+        <img src="../logo.jpg" alt="Virtual Labs Logo" />
+      </div>
+    </div>
+    <div class="orange-line"></div>
+    <h2 align="left" style="color:#4a90e2"><div class="section">Computer Science and Engineering</div></h2>
+  </header>
+  <main class="content">
+    <h1 align="center">Simulation: Time Complexity Analysis</h1>
+    
+    <div class="sim-box">
+      <h3>Simulation 1: Calculate Sum of First N Numbers</h3>
+      <div class="sim-controls">
+        <label>Enter n: <input type="number" id="nValue" value="5" min="1" max="100"></label>
+        <button onclick="runSumSimulation()">Run Simulation</button>
+        <button onclick="resetSumSimulation()">Reset</button>
+      </div>
+      <div class="sim-output" id="sumOutput">Click "Run Simulation" to see step-by-step execution...</div>
+      <div class="complexity-box">
+        <strong>Time Complexity:</strong> O(n) - The loop runs n times<br>
+        <strong>Space Complexity:</strong> O(1) - Constant extra space
+      </div>
+    </div>
+    
+    <div class="sim-box">
+      <h3>Simulation 2: Find Maximum in Array</h3>
+      <div class="sim-controls">
+        <label>Array (comma-separated): <input type="text" id="arrayInput" value="5, 12, 8, 3, 15, 7" style="width: 200px;"></label>
+        <button onclick="runMaxSimulation()">Find Maximum</button>
+        <button onclick="resetMaxSimulation()">Reset</button>
+      </div>
+      <div class="sim-output" id="maxOutput">Click "Find Maximum" to see step-by-step execution...</div>
+      <div class="complexity-box">
+        <strong>Time Complexity:</strong> O(n) - Single pass through array<br>
+        <strong>Space Complexity:</strong> O(1) - Only one extra variable
+      </div>
+    </div>
+    
+    <div class="sim-box">
+      <h3>Simulation 3: Linear Search</h3>
+      <div class="sim-controls">
+        <label>Array: <input type="text" id="searchArray" value="10, 5, 8, 3, 12, 7" style="width: 150px;"></label>
+        <label>Search for: <input type="number" id="searchValue" value="8" style="width: 80px;"></label>
+        <button onclick="runSearchSimulation()">Search</button>
+        <button onclick="resetSearchSimulation()">Reset</button>
+      </div>
+      <div class="sim-output" id="searchOutput">Click "Search" to see step-by-step execution...</div>
+      <div class="complexity-box">
+        <strong>Best Case:</strong> O(1) - Element at first position<br>
+        <strong>Average Case:</strong> O(n/2) ≈ O(n)<br>
+        <strong>Worst Case:</strong> O(n) - Element not found or at last position<br>
+        <strong>Space Complexity:</strong> O(1)
+      </div>
+    </div>
+    
+    <script>
+      function runSumSimulation() {
+        var n = parseInt(document.getElementById('nValue').value);
+        if (n < 1 || n > 100) {
+          alert('Please enter a value between 1 and 100');
+          return;
+        }
+        var sum = 0;
+        var steps = '<b>Step-by-step execution:</b><br><br>';
+        steps += 'Initialization: sum = 0<br>';
+        for (var i = 1; i <= n; i++) {
+          sum += i;
+          steps += '<span class="step-highlight">Step ' + i + ':</span> sum = sum + ' + i + ' = ' + sum + '<br>';
+        }
+        steps += '<br><b>Final Result:</b> Sum of first ' + n + ' natural numbers = ' + sum + '<br>';
+        steps += '<b>Number of iterations:</b> ' + n + ' (This demonstrates O(n) time complexity)';
+        document.getElementById('sumOutput').innerHTML = steps;
+      }
+      
+      function resetSumSimulation() {
+        document.getElementById('nValue').value = '5';
+        document.getElementById('sumOutput').innerHTML = 'Click "Run Simulation" to see step-by-step execution...';
+      }
+      
+      function runMaxSimulation() {
+        var input = document.getElementById('arrayInput').value;
+        var arr = input.split(',').map(function(x) { return parseInt(x.trim()); });
+        if (arr.length === 0 || arr.some(isNaN)) {
+          alert('Please enter valid numbers separated by commas');
+          return;
+        }
+        var max = arr[0];
+        var steps = '<b>Step-by-step execution:</b><br><br>';
+        steps += 'Array: [' + arr.join(', ') + ']<br>';
+        steps += '<span class="step-highlight">Step 0:</span> Initialize max = arr[0] = ' + max + '<br>';
+        for (var i = 1; i < arr.length; i++) {
+          if (arr[i] > max) {
+            steps += '<span class="step-highlight">Step ' + i + ':</span> arr[' + i + '] = ' + arr[i] + ' > max, so max = ' + arr[i] + '<br>';
+            max = arr[i];
+          } else {
+            steps += '<span class="step-highlight">Step ' + i + ':</span> arr[' + i + '] = ' + arr[i] + ' ≤ max, no change<br>';
+          }
+        }
+        steps += '<br><b>Result:</b> Maximum element = ' + max + '<br>';
+        steps += '<b>Comparisons made:</b> ' + (arr.length - 1) + ' (Time Complexity: O(n))';
+        document.getElementById('maxOutput').innerHTML = steps;
+      }
+      
+      function resetMaxSimulation() {
+        document.getElementById('arrayInput').value = '5, 12, 8, 3, 15, 7';
+        document.getElementById('maxOutput').innerHTML = 'Click "Find Maximum" to see step-by-step execution...';
+      }
+      
+      function runSearchSimulation() {
+        var input = document.getElementById('searchArray').value;
+        var arr = input.split(',').map(function(x) { return parseInt(x.trim()); });
+        var searchVal = parseInt(document.getElementById('searchValue').value);
+        if (arr.length === 0 || arr.some(isNaN) || isNaN(searchVal)) {
+          alert('Please enter valid numbers');
+          return;
+        }
+        var steps = '<b>Step-by-step execution:</b><br><br>';
+        steps += 'Array: [' + arr.join(', ') + ']<br>';
+        steps += 'Searching for: ' + searchVal + '<br><br>';
+        var found = false;
+        var index = -1;
+        for (var i = 0; i < arr.length; i++) {
+          steps += '<span class="step-highlight">Step ' + i + ':</span> Check arr[' + i + '] = ' + arr[i];
+          if (arr[i] === searchVal) {
+            steps += ' ✓ MATCH FOUND!<br>';
+            found = true;
+            index = i;
+            break;
+          } else {
+            steps += ' ≠ ' + searchVal + ', continue...<br>';
+          }
+        }
+        if (found) {
+          steps += '<br><b>Result:</b> Element found at index ' + index + '<br>';
+          steps += '<b>Comparisons made:</b> ' + (index + 1) + ' (Best case: O(1), Worst case: O(n))';
+        } else {
+          steps += '<br><b>Result:</b> Element not found<br>';
+          steps += '<b>Comparisons made:</b> ' + arr.length + ' (Worst case: O(n))';
+        }
+        document.getElementById('searchOutput').innerHTML = steps;
+      }
+      
+      function resetSearchSimulation() {
+        document.getElementById('searchArray').value = '10, 5, 8, 3, 12, 7';
+        document.getElementById('searchValue').value = '8';
+        document.getElementById('searchOutput').innerHTML = 'Click "Search" to see step-by-step execution...';
+      }
+    </script>
+    
+    <!-- Navigation for Module Sections -->
+    <div style="margin-top: 40px; padding: 20px; background-color: #f9f9f9; border-radius: 8px; border: 1px solid #ddd;">
+      <h3 style="color: #4a90e2; margin-bottom: 15px;">Navigate Through This Experiment:</h3>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+        <a href="aim.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px;">Aim</a>
+        <a href="theory.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px;">Theory</a>
+        <a href="algorithm.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px;">Algorithm</a>
+        <a href="sim.html" style="padding: 10px 15px; background-color: #ff9800; color: white; text-decoration: none; border-radius: 4px; font-weight: bold;">Simulation</a>
+        <a href="output.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px;">Output</a>
+        <a href="result.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px;">Result</a>
+        <a href="practice.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px;">Practice</a>
+      </div>
+    </div>
+  </main>
+  <!-- Modal Menu -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <div class="modal-header">
+        <img src="../logo.jpg" alt="Logo" class="modal-logo"/>
+        <span class="close-btn" id="closeModal">&times;</span>
+      </div>
+      <ul class="modal-menu">
+        <li><a href="../index.html">Introduction</a></li>
+        <li><a href="../objective.html">Objective</a></li>
+        <li><a href="../LOE.html">List of experiments</a></li>
+        <li><a href="../taraud.html">Target Audience</a></li>
+        <li><a href="../coal.html">Course Alignment</a></li>
+        <li><a href="../feed.html">Feedback</a></li>
+      </ul>
+    </div>
+  </div>
+  <script src="../script.js"></script>
+</body>
+</html>

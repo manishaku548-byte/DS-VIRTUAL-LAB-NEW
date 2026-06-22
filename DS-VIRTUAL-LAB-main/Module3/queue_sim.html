@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 3 Simulation - Queue</title>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .sim-box { border: 1px solid #ccc; padding: 16px; margin: 16px 0; border-radius: 8px; background-color: #f9f9f9; }
+    .sim-controls { margin-bottom: 12px; }
+    .sim-controls label { margin-right: 10px; font-weight: 500; }
+    .sim-controls input { padding: 5px; margin: 0 5px; width: 80px; }
+    .sim-controls button { padding: 8px 16px; background-color: #007BFF; color: white; border: none; border-radius: 4px; cursor: pointer; margin-left: 10px; }
+    .sim-controls button:hover { background-color: #0056b3; }
+    .sim-output { font-family: monospace; background: white; padding: 12px; border-radius: 4px; border: 1px solid #ddd; min-height: 50px; }
+    .queue-display { display: flex; align-items: center; margin: 15px 0; min-height: 80px; }
+    .queue-element { padding: 10px 20px; background-color: #e7f3ff; border: 2px solid #007BFF; border-radius: 4px; font-weight: bold; min-width: 60px; text-align: center; margin: 0 5px; }
+    .queue-element.front { background-color: #ffeb3b; border-color: #ff9800; }
+    .queue-element.rear { background-color: #c8e6c9; border-color: #4caf50; }
+    .step-highlight { background-color: lightyellow; padding: 2px 4px; }
+    .complexity-box { margin-top: 15px; padding: 10px; background-color: #e7f3ff; border-left: 4px solid #007BFF; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="menu-bar">
+      <div class="menu-icon" id="menuToggle">&#9776;</div>
+      <div class="logo">
+        <img src="../logo.jpg" alt="Virtual Labs Logo" />
+      </div>
+    </div>
+    <div class="orange-line"></div>
+    <h2 align="left" style="color:#4a90e2"><div class="section">Computer Science and Engineering</div></h2>
+  </header>
+  <main class="content">
+    <h1 align="center">Simulation: Queue Operations</h1>
+    
+    <div class="sim-box">
+      <h3>Simulation: Queue Enqueue and Dequeue</h3>
+      <div class="sim-controls">
+        <label>Element: <input type="number" id="queueElement" value="10" style="width: 80px;"></label>
+        <button onclick="enqueueElement()">Enqueue</button>
+        <button onclick="dequeueElement()">Dequeue</button>
+        <button onclick="resetQueue()">Reset</button>
+      </div>
+      <div id="queueDisplay" class="queue-display">
+        <div style="padding: 10px; color: #666;">Queue is empty</div>
+      </div>
+      <div class="sim-output" id="queueOutput">Click operations to see step-by-step execution...</div>
+      <div class="complexity-box">
+        <strong>Time Complexity:</strong> Enqueue O(1), Dequeue O(1)<br>
+        <strong>Space Complexity:</strong> O(n) for n elements
+      </div>
+    </div>
+    
+    <script>
+      var queue = [];
+      var front = -1;
+      var rear = -1;
+      var MAX_SIZE = 10;
+      
+      function displayQueue() {
+        var container = document.getElementById('queueDisplay');
+        container.innerHTML = '';
+        if (front === -1 || front > rear) {
+          container.innerHTML = '<div style="padding: 10px; color: #666;">Queue is empty</div>';
+          return;
+        }
+        for (var i = front; i <= rear; i++) {
+          var elem = document.createElement('div');
+          elem.className = 'queue-element';
+          if (i === front) {
+            elem.classList.add('front');
+            elem.textContent = queue[i] + ' (FRONT)';
+          } else if (i === rear) {
+            elem.classList.add('rear');
+            elem.textContent = queue[i] + ' (REAR)';
+          } else {
+            elem.textContent = queue[i];
+          }
+          container.appendChild(elem);
+        }
+      }
+      
+      function enqueueElement() {
+        var element = parseInt(document.getElementById('queueElement').value);
+        if (isNaN(element)) {
+          alert('Please enter a valid number');
+          return;
+        }
+        if (rear >= MAX_SIZE - 1) {
+          document.getElementById('queueOutput').innerHTML = '<span style="color: red;"><b>Queue Overflow!</b> Cannot enqueue. Queue is full.</span>';
+          return;
+        }
+        if (front === -1) {
+          front = 0;
+        }
+        rear++;
+        queue[rear] = element;
+        var steps = '<b>Enqueue Operation:</b><br>';
+        steps += '<span class="step-highlight">Step 1:</span> Check if queue is full (rear = ' + (rear-1) + ')<br>';
+        steps += '<span class="step-highlight">Step 2:</span> Increment rear: rear = ' + rear + '<br>';
+        steps += '<span class="step-highlight">Step 3:</span> Insert element: queue[' + rear + '] = ' + element + '<br>';
+        steps += '<b>Result:</b> Element ' + element + ' enqueued successfully. Front: ' + front + ', Rear: ' + rear;
+        document.getElementById('queueOutput').innerHTML = steps;
+        displayQueue();
+      }
+      
+      function dequeueElement() {
+        if (front === -1 || front > rear) {
+          document.getElementById('queueOutput').innerHTML = '<span style="color: red;"><b>Queue Underflow!</b> Cannot dequeue. Queue is empty.</span>';
+          return;
+        }
+        var element = queue[front];
+        var steps = '<b>Dequeue Operation:</b><br>';
+        steps += '<span class="step-highlight">Step 1:</span> Check if queue is empty (front = ' + front + ')<br>';
+        steps += '<span class="step-highlight">Step 2:</span> Store front element: x = queue[' + front + '] = ' + element + '<br>';
+        steps += '<span class="step-highlight">Step 3:</span> Increment front: front = ' + (front + 1) + '<br>';
+        front++;
+        if (front > rear) {
+          front = rear = -1;
+        }
+        steps += '<b>Result:</b> Element ' + element + ' dequeued successfully. Front: ' + (front === -1 ? 'empty' : front) + ', Rear: ' + (rear === -1 ? 'empty' : rear);
+        document.getElementById('queueOutput').innerHTML = steps;
+        displayQueue();
+      }
+      
+      function resetQueue() {
+        queue = [];
+        front = -1;
+        rear = -1;
+        document.getElementById('queueElement').value = '10';
+        document.getElementById('queueOutput').innerHTML = 'Click operations to see step-by-step execution...';
+        displayQueue();
+      }
+      
+      displayQueue();
+    </script>
+  
+    <!-- Navigation for Module Sections -->
+    <div style="margin-top: 40px; padding: 20px; background-color: #f9f9f9; border-radius: 8px; border: 1px solid #ddd;">
+      <h3 style="color: #4a90e2; margin-bottom: 15px;">Navigate Through This Experiment:</h3>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+        <a href="queue_aim.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px; ">Aim</a>
+        <a href="queue_theory.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px; ">Theory</a>
+        <a href="queue_algorithm.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px; ">Algorithm</a>
+        <a href="queue_sim.html" style="padding: 10px 15px; background-color: #ff9800; color: white; text-decoration: none; border-radius: 4px; font-weight: bold;">Simulation</a>
+        <a href="queue_output.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px; ">Output</a>
+        <a href="queue_result.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px; ">Result</a>
+        <a href="queue_practice.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px; ">Practice</a>
+      </div>
+    </div>
+
+  </main>
+  <!-- Modal Menu -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <div class="modal-header">
+        <img src="../logo.jpg" alt="Logo" class="modal-logo"/>
+        <span class="close-btn" id="closeModal">&times;</span>
+      </div>
+      <ul class="modal-menu">
+        <li><a href="../index.html">Introduction</a></li>
+        <li><a href="../objective.html">Objective</a></li>
+        <li><a href="../LOE.html">List of experiments</a></li>
+        <li><a href="../taraud.html">Target Audience</a></li>
+        <li><a href="../coal.html">Course Alignment</a></li>
+        <li><a href="../feed.html">Feedback</a></li>
+      </ul>
+    </div>
+  </div>
+  <script src="../script.js"></script>
+</body>
+</html>

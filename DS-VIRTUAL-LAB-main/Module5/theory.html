@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 5 Theory - Trees</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header>
+    <div class="menu-bar">
+      <div class="menu-icon" id="menuToggle">&#9776;</div>
+      <div class="logo">
+        <img src="../logo.jpg" alt="Virtual Labs Logo" />
+      </div>
+    </div>
+    <div class="orange-line"></div>
+    <h2 align="left" style="color:#4a90e2"><div class="section">Computer Science and Engineering</div></h2>
+  </header>
+  <main class="content">
+    <h1 align="center">Theory</h1>
+    
+    <h2>1. Binary Tree</h2>
+    <p><b>Definition:</b> A tree where each node has at most two children (left and right).</p>
+    <p><b>Real-life Example:</b> Family tree, organizational hierarchy, decision trees.</p>
+    <p><b>Operations:</b> Insert, Delete, Traverse, Search</p>
+    <p><b>Time Complexity:</b> Traversal O(n), Search O(n) worst case</p>
+    
+    <h2>2. Binary Search Tree (BST)</h2>
+    <p><b>Definition:</b> Binary tree where left child < parent < right child.</p>
+    <p><b>Operations:</b> Insert O(log n) average, Search O(log n) average, Delete O(log n) average</p>
+    
+    <h2>3. Tree Traversals</h2>
+    <p><b>Inorder:</b> Left → Root → Right - O(n)</p>
+    <p><b>Preorder:</b> Root → Left → Right - O(n)</p>
+    <p><b>Postorder:</b> Left → Right → Root - O(n)</p>
+    
+    <h2>4. Heap</h2>
+    <p><b>Min Heap:</b> Parent ≤ children, root is minimum</p>
+    <p><b>Max Heap:</b> Parent ≥ children, root is maximum</p>
+    <p><b>Operations:</b> Insert O(log n), Delete O(log n), Get min/max O(1)</p>
+    
+    <h2>AKTU Exam Notes</h2>
+    <ul>
+      <li><b>Binary Tree:</b> Each node has at most 2 children</li>
+      <li><b>BST:</b> Left < Root < Right property</li>
+      <li><b>Traversals:</b> Inorder, Preorder, Postorder - all O(n)</li>
+      <li><b>Heap:</b> Complete binary tree with heap property</li>
+      <li><b>Heap Operations:</b> O(log n) for insert/delete</li>
+    </ul>
+  
+    <!-- Navigation for Module Sections -->
+    <div style="margin-top: 40px; padding: 20px; background-color: #f9f9f9; border-radius: 8px; border: 1px solid #ddd;">
+      <h3 style="color: #4a90e2; margin-bottom: 15px;">Navigate Through This Experiment:</h3>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+        <a href="aim.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px; ">Aim</a>
+        <a href="theory.html" style="padding: 10px 15px; background-color: #007BFF; color: white; text-decoration: none; border-radius: 4px; font-weight: bold;">Theory</a>
+        <a href="algorithm.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px; ">Algorithm</a>
+        <a href="sim.html" style="padding: 10px 15px; background-color: #ff9800; color: white; text-decoration: none; border-radius: 4px; font-weight: bold;">Simulation</a>
+        <a href="output.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px; ">Output</a>
+        <a href="result.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px; ">Result</a>
+        <a href="practice.html" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px; ">Practice</a>
+      </div>
+    </div>
+
+  </main>
+  <!-- Modal Menu -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <div class="modal-header">
+        <img src="../logo.jpg" alt="Logo" class="modal-logo"/>
+        <span class="close-btn" id="closeModal">&times;</span>
+      </div>
+      <ul class="modal-menu">
+        <li><a href="../index.html">Introduction</a></li>
+        <li><a href="../objective.html">Objective</a></li>
+        <li><a href="../LOE.html">List of experiments</a></li>
+        <li><a href="../taraud.html">Target Audience</a></li>
+        <li><a href="../coal.html">Course Alignment</a></li>
+        <li><a href="../feed.html">Feedback</a></li>
+      </ul>
+    </div>
+  </div>
+  <script src="../script.js"></script>
+</body>
+</html>
